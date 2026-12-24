@@ -364,7 +364,7 @@ function shot(quiet){
 }
 function done(){if(G.extra)return;store.days[G.no]={total:total(G),g:G};store.cur=null;const ks=Object.keys(store.days).map(Number).sort((a,b)=>b-a);ks.slice(14).forEach(k=>{store.days[k]={total:store.days[k].total}});save()}
 const HEAD=[[700,'Perfect roll'],[560,'Stars fear this lens'],[420,'Front page scoop'],[280,'Eye for a star'],[140,'Blurry but brave'],[0,'Lens cap was on']];
-const LINK=/^https?:$/.test(location.protocol)?location.origin+location.pathname.replace(/index\.html$/,''):'';
+const LINK=/^https?:$/.test(location.protocol)?location.origin+(location.hostname.endsWith('.github.io')?location.pathname.replace(/index\.html$/,''):location.pathname):'';
 const shareText=()=>`Paparazzi ${G.extra?'extra roll':'No. '+G.no}: ${total(G)}/700\n${G.r.map(r=>SQ[r.tier]).join('')}${LINK?'\n'+LINK:''}`;
 const canShare=()=>!!navigator.share&&matchMedia('(pointer:coarse)').matches;
 function front(){
