@@ -18,6 +18,7 @@ A perfect day is 700. Everyone gets the same seven prompts, and a new set arrive
 
 - `index.html` is the whole game. There is no build step: open it in a browser, or serve the folder.
 - `answers.js` holds every prompt and answer.
+- `art.js` draws the cars, the crowd and every character as SVG.
 - `cover.png` is the link preview, and `icon.png` is the tab icon.
 
 ## Editing answers
