@@ -40,3 +40,10 @@ A third game, in `goose-chase/`: https://thejimbros.github.io/paparazzi/goose-ch
 
 A goose chases you while you answer two-choice questions. One counted run a day, the same questions for everyone.
 A dare link holds the sender's run in the address, so a friend can race their ghost. There is no server.
+
+## Ten Shots
+
+A preview of a new version of Paparazzi, in `ten-shots/`: https://thejimbros.github.io/paparazzi/ten-shots/
+
+One question a day and ten answers. A rival photographer, Vic, takes the most famous names before each shot and while you think. Each name is worth 2 to 10 points, so ten VIPs is 100.
+It is one file, `ten-shots/index.html`, and it reads the main game's `answers.js` and `art.js`. It uses the 70 prompts that have at least 110 answers.
