@@ -14,7 +14,7 @@ const load = q => { if (!q.a) q.a = q.raw.split(';').map(s => { const i = s.last
 const setFor = d => plan(d).qs.map(load);
 // the answer closest to 50 is always worth 100, and every person further away than that costs 2, so any day can reach 500
 const off = p => Math.abs(50 - p), gap = q => q.g ??= Math.min(...load(q).a.map(a => off(a.p))), points = (q, p) => Math.max(0, 100 - 2 * Math.max(0, off(p) - gap(q)));
-const side = p => p > 55 ? 'hot' : p < 45 ? 'cold' : 'right', kind = (q, p) => points(q, p) >= 90 ? 'right' : p > 50 ? 'hot' : 'cold';
+const kind = (q, p) => points(q, p) >= 90 ? 'right' : p > 50 ? 'hot' : 'cold';
 const nearest = (q, not) => q.a.filter(a => a !== not).sort((a, b) => off(a.p) - off(b.p) || b.p - a.p).slice(0, 3);
 
 /* ---------- reading what someone typed ---------- */
@@ -55,12 +55,26 @@ for (const d in store) store[d].forEach((x, i) => { if (!(x[2] >= 0 && x[2] <= 1
 let late = []; try { const l = JSON.parse(localStorage[KEY + '-late']); if (Array.isArray(l)) late = l.filter(Number.isInteger) } catch (e) { }
 const total = d => (store[d] || []).reduce((n, x) => n + x[2], 0), finished = d => (store[d] || []).length === PER, colour = x => x[2] >= 90 ? 'right' : x[1] > 50 ? 'hot' : 'cold';
 const stats = () => { const all = Object.keys(store).map(Number).filter(finished), sum = all.map(total), on = d => finished(d) && !late.includes(d); if (!all.length) return ''; let run = 0, d = today(); if (!on(d)) d--; for (; on(d); d--) run++; return `<div class="fact"><div><b>${run}</b> in a row</div><div><b>${all.length}</b> played</div><div><b>${Math.round(sum.reduce((a, b) => a + b, 0) / sum.length)}</b> average</div><div><b>${Math.max(...sum)}</b> best</div></div>` };
+const runs = () => { const l = Object.keys(store).map(Number).filter(finished).flatMap(d => store[d]).map(colour), n = k => l.filter(x => x === k).length; return l.length ? `<div class="runs"><div class="split" aria-hidden="true">${['hot', 'right', 'cold'].map(k => `<i class="${k}" style="flex:${n(k)}"></i>`).join('')}</div><p><span><b>${n('hot')}</b> too hot</span><span><b>${n('right')}</b> about right</span><span><b>${n('cold')}</b> too cold</span></p></div>` : '' };
 
 /* ---------- screens ---------- */
 let day = today(), set = setFor(day), seen = day, timer = 0;
 const page = (h, c) => { cancelAnimationFrame(timer); document.body.className = c; $('main').innerHTML = h; scrollTo(0, 0) };
 const top = s => `<header><a class="logo" href="#">Goldilocks</a><span>${s}</span></header>`;
-const cols = l => `<div class="cols" aria-hidden="true">${l.map(([p, k]) => `<div class="col ${k}" style="--p:${p}"><i></i><b>${p}</b></div>`).join('')}</div>`;
+
+/* ---------- the porridge: one drawing, any temperature from 0 (frozen) to 100 (boiling over) ---------- */
+const HEAT = [[0, 111, 178, 255], [25, 150, 205, 255], [39, 208, 232, 246], [43, 255, 236, 190], [46, 255, 197, 46], [54, 255, 197, 46], [62, 255, 160, 70], [80, 255, 108, 66], [100, 247, 62, 34]];
+const mix = v => { let i = 1; while (HEAT[i][0] < v) i++; const a = HEAT[i - 1], b = HEAT[i], t = Math.max(0, (v - a[0]) / (b[0] - a[0])); return [1, 2, 3].map(n => Math.round(a[n] + (b[n] - a[n]) * t)).join(' ') };
+const ramp = (v, a, b) => Math.max(0, Math.min(1, (v - a) / (b - a))).toFixed(2);
+const heat = v => `--v:${v};--c:rgb(${mix(v)});--steam:${v > 54 ? ramp(v, 40, 85) : ramp(v, 41, 90)};--boil:${ramp(v, 64, 70)};--over:${ramp(v, 74, 96)};--ice:${ramp(v, 41, 10)};--cube:${ramp(v, 28, 22)}`;
+const bowl = n => `<svg class="bowl" viewBox="4 0 192 200" aria-hidden="true"><g class="steam"><path d="M62 60C48 46 76 36 62 22S66 4 62 0"/><path d="M100 54C86 40 114 30 100 16S104-2 100-6"/><path d="M138 60C124 46 152 36 138 22S142 4 138 0"/></g>
+<ellipse class="rim" cx="100" cy="88" rx="86" ry="21"/><path class="oats" d="M25 92C32 80 48 82 60 78S84 72 100 75 124 71 140 78 168 80 175 92C170 101 140 106 100 106S30 101 25 92Z"/><path class="flecks" d="M52 90l8-3M72 97l9 1M84 84l8 2M106 98l9-3M112 83l7 3M134 94l9 1M146 87l7-2M40 94l6 1"/><g class="boil"><circle cx="62" cy="90" r="9"/><circle cx="92" cy="95" r="12"/><circle cx="122" cy="88" r="8"/><circle cx="144" cy="93" r="6"/></g>
+<g class="cube"><rect x="54" y="72" width="26" height="24" rx="4" transform="rotate(-14 67 84)"/><rect x="104" y="68" width="30" height="27" rx="4" transform="rotate(11 119 82)"/></g><g class="spoon"><path d="M122 94 168 14"/><path d="M122 94 168 14"/></g>
+<path class="body" d="M14 88A86 21 0 0 0 186 88C186 142 160 178 134 186V195H66V186C40 178 14 142 14 88Z"/><path class="over" d="M21 97C19 118 24 140 31 140S37 116 42 116 46 123 50 123 56 114 58 106 38 103 21 97ZM143 106C144 112 147 120 151 120S155 115 159 115 162 134 169 134 179 116 179 97 162 103 143 106Z"/>
+<g class="ice"><path d="M20 97 28 130 36 102Z"/><path d="M36 102 44 122 52 105Z"/><path d="M146 105 155 134 163 102Z"/><path d="M163 102 170 120 178 97Z"/></g><text class="num" x="99" y="171" text-anchor="middle">${n}</text></svg>`;
+// a bowl that scored counts as just right, whatever its number was
+const set50 = (p, k) => k === 'right' ? 50 : p, bowls = l => `<div class="bowls" aria-hidden="true">${l.map(([p, k, best]) => `<div class="pot ${k}${best ? ' best' : ''}" style="${heat(set50(p, k))}">${bowl(p)}</div>`).join('')}</div>`;
+const verdict = (p, pts) => pts === 100 ? 'Just right' : pts >= 90 ? p > 50 ? 'A touch too hot' : 'A touch too cold' : pts >= 60 ? p > 50 ? 'A bit hot' : 'A bit cold' : pts >= 25 ? p > 50 ? 'Too hot' : 'Too cold' : p > 50 ? 'Boiling' : 'Frozen';
 
 // the address picks the screen: nothing is today, #days is the archive, #2026-12-19 is that day
 const clean = go => { try { history[go ? 'pushState' : 'replaceState'](null, '', location.pathname + location.search) } catch (e) { } };
@@ -71,17 +85,17 @@ function route() {
 function home() {
   const live = day === today(), n = (store[day] || []).length;
   page(`<section><h1>Goldilocks</h1><p class="big">100 people were asked the same question. Find the answer exactly 50 of them gave.</p><p class="theme">${live ? 'Today' : long(day)}<b>${esc(plan(day).name)}</b></p><button class="btn" id="go">${n === PER ? 'See your score' : n ? 'Carry on' : live ? 'Play today’s five' : 'Play these five'}</button><a class="btn two" href="${live ? '#days' : '#'}">${live ? 'Play an earlier day' : 'Play today’s instead'}</a></section>
-  <section class="how"><h2>Name something in a pencil case</h2>${cols([[91, 'hot'], [50, 'right'], [8, 'cold']])}<div class="caps"><div><b>Pencil</b><span>Too common</span></div><div><b>Ruler</b><span>Just right</span></div><div><b>Protractor</b><span>Too rare</span></div></div>
-  <p>The closest answer to 50 scores 100. Every person further away costs 2 points. You get one answer per question.</p><p class="small">The 100 people are imaginary. Each one listed every answer they could think of, and the numbers are estimates, not a survey.</p></section>`, 'home');
+  <section class="how"><h2>Name something in a pencil case</h2>${bowls([[91, 'hot'], [50, 'right', 1], [8, 'cold']])}<div class="caps"><div><b>Pencil</b><span>Boiling</span></div><div><b>Ruler</b><span>Just right</span></div><div><b>Protractor</b><span>Frozen</span></div></div>
+  <p>If lots of people said it, it’s too hot. If hardly anyone did, it’s too cold.</p><p>The closest answer to 50 scores 100. Every person further away costs 2 points. You get one answer per question.</p><p class="small">The 100 people are imaginary. Each one listed every answer they could think of, and the numbers are estimates, not a survey.</p></section>`, 'home');
   $('#go').onclick = n === PER ? done : ask;
 }
 // the archive, newest first
 function days() {
   let month = '', h = ''; for (let d = today(); d >= FIRST; d--) {
     const m = `${MONTHS[dateOf(d).getUTCMonth()]} ${dateOf(d).getUTCFullYear()}`, l = store[d] || [], over = finished(d); if (m !== month) { h += `${month ? '</ul>' : ''}<h2>${month = m}</h2><ul>`; }
-    h += `<li><a href="#${d === today() ? '' : iso(d)}"><b>${esc(plan(d).name)}</b><span>${long(d)}${d === today() ? ', today' : ''}</span>${over ? `<i aria-hidden="true">${l.map(x => `<u class="${colour(x)}" style="--p:${x[1]}"></u>`).join('')}</i>` : ''}<strong>${over ? total(d) : l.length ? `${l.length} of ${PER}` : 'Play'}</strong></a></li>`;
+    h += `<li><a href="#${d === today() ? '' : iso(d)}"><b>${esc(plan(d).name)}</b><span>${long(d)}${d === today() ? ', today' : ''}</span>${over ? `<i aria-hidden="true">${l.map(x => `<u style="${heat(set50(x[1], colour(x)))}"></u>`).join('')}</i>` : ''}<strong>${over ? total(d) : l.length ? `${l.length} of ${PER}` : 'Play'}</strong></a></li>`;
   }
-  page(`${top('')}<h1>Every day so far</h1>${stats()}<div class="all">${h}</ul></div>`, 'days');
+  page(`${top('')}<h1>Every day so far</h1>${stats()}${runs()}<div class="all">${h}</ul></div>`, 'days');
 }
 function ask() {
   const i = (store[day] || []).length; if (i >= PER) return done(); const q = set[i];
@@ -102,11 +116,11 @@ function path(p) {
 function lock(q, a, name) {
   const l = store[day] = store[day] || [], i = l.length; if (i >= PER || set[i] !== q) return; const pts = points(q, a.p); if (today() > day + (i ? 1 : 0) && !late.includes(day)) { late.push(day); try { localStorage[KEY + '-late'] = JSON.stringify(late) } catch (e) { } } l.push([name, a.p, pts]); save();
   const near = nearest(q, a).filter(x => off(x.p) < off(a.p)), best = pts === 100, last = l.length === PER;
-  page(`<div class="reveal"><div class="stage hot"><div class="fill"></div>${[10, 20, 30, 40, 60, 70, 80, 90].map(n => `<div class="tick" style="bottom:${n}%"></div>`).join('')}<div class="tick mid" style="bottom:50%"><b>50</b></div><div class="num" aria-hidden="true">100</div></div><div class="panel" aria-live="polite"><p class="wait">${esc(full(q))}<b>${esc(name)}</b></p></div></div>`, 'drop');
-  const stage = $('.stage'), fill = $('.fill'), num = $('.num'), show = v => { fill.style.top = 100 - v + '%'; num.textContent = Math.round(v); stage.className = 'stage ' + side(Math.round(v)) };
+  page(`<div class="reveal"><div class="stage">${bowl(100)}<div class="therm" aria-hidden="true"><i></i>${[10, 20, 30, 40, 60, 70, 80, 90].map(n => `<u style="bottom:${n}%"></u>`).join('')}<b>50</b></div></div><div class="panel" aria-live="polite"><p class="wait">${esc(full(q))}<b>${esc(name)}</b></p></div></div>`, 'drop');
+  const stage = $('.stage'), num = $('.num'), show = (v, look = v) => { stage.style.cssText = heat(look) + `;--level:${v}`; num.textContent = Math.round(v); stage.className = `stage${v > 99.5 ? ' full' : ''}${look > 80 ? ' shake' : ''}` };
   let over = false; const end = () => {
-    if (over) return; over = true; cancelAnimationFrame(timer); show(a.p); stage.className = `stage still ${kind(q, a.p)}${best ? ' best' : ''}`; try { navigator.vibrate && navigator.vibrate(best ? [30, 60, 30] : 20) } catch (e) { }
-    $('.panel').innerHTML = `<div class="after"><div class="ver"><h2>${best ? 'Just right' : `${pts >= 90 ? 'Just ' : ''}${a.p > 50 ? 'too common' : 'too rare'}`.replace(/^./, c => c.toUpperCase())}</h2><b>${pts} points</b></div><div class="near"><p>${a.p} of 100 people said ${esc(name)}. ${best ? 'Nothing was closer to 50.' : 'These were closer to 50:'}</p>${best ? '' : `<ul>${near.map(x => `<li><span>${esc(x.n[0])}</span><b>${x.p}</b></li>`).join('')}</ul>`}</div><button class="btn">${last ? 'See your score' : 'Next question'}</button></div>`;
+    if (over) return; over = true; cancelAnimationFrame(timer); show(a.p, set50(a.p, kind(q, a.p))); stage.className = `stage still${best ? ' best' : ''}`; try { navigator.vibrate && navigator.vibrate(best ? [30, 60, 30] : 20) } catch (e) { }
+    $('.panel').innerHTML = `<div class="after"><div class="ver"><h2>${verdict(a.p, pts)}</h2><b>${pts} points</b></div><div class="near"><p>${a.p} of 100 people said ${esc(name)}. ${best ? 'Nothing was closer to 50.' : 'These were closer to 50:'}</p>${best ? '' : `<ul>${near.map(x => `<li><span>${esc(x.n[0])}</span><b>${x.p}</b></li>`).join('')}</ul>`}</div><button class="btn">${last ? 'See your score' : 'Next question'}</button></div>`;
     $('.panel .btn').onclick = last ? done : ask; $('.panel .btn').focus({ preventScroll: true });
   };
   show(100); if (matchMedia('(prefers-reduced-motion:reduce)').matches) return end();
@@ -118,12 +132,12 @@ const left = () => { const d = new Date, m = Math.max(1, Math.ceil((new Date(d.g
 function done() {
   const l = store[day], n = total(day), live = day === today(), name = plan(day).name;
   const lean = l.reduce((s, x) => s + (x[2] < 90 ? Math.sign(x[1] - 50) : 0), 0);
-  page(`${top(long(day))}<p class="theme">${esc(name)}</p><h1>${n}<small>/ 500</small></h1><p class="big">${n === 500 ? 'Perfect. All five just right.' : n >= 450 ? 'Nearly perfect.' : lean > 2 ? 'You go too obvious.' : lean < -2 ? 'You go too obscure.' : n >= 350 ? 'You read people well.' : 'All over the place.'}</p>${cols(l.map(x => [x[1], colour(x)]))}
+  page(`${top(long(day))}<p class="theme">${esc(name)}</p><h1>${n}<small>/ 500</small></h1><p class="big">${n === 500 ? 'Perfect. Five bowls, all just right.' : n >= 450 ? 'Nearly perfect.' : lean > 2 ? 'You run hot. Go for less obvious answers.' : lean < -2 ? 'You run cold. Go for more obvious answers.' : n >= 350 ? 'You read people well.' : 'Some too hot, some too cold.'}</p>${bowls(l.map(x => [x[1], colour(x), x[2] === 100]))}
   <button class="btn" id="share">Share your score</button><div class="sent" role="status"></div><a class="btn two" href="#days">${live ? 'Play an earlier day' : 'Play another day'}</a>
   <section class="list"><p>Tap a question to see every answer.</p>${l.map((x, i) => { const b = nearest(set[i])[0]; return `<details><summary><span>${esc(full(set[i]))}</span><b>${esc(x[0])}</b><b>${x[1]}</b><span>${x[2]} points. ${x[2] < 100 ? `Best was ${esc(b.n[0])}, ${b.p}.` : 'Nothing was closer.'}</span></summary>${board(set[i], x[0])}</details>` }).join('')}</section>
   ${stats()}${live ? `<p class="theme next">Tomorrow<b>${esc(plan(day + 1).name)}</b>Ready in <span id="left">${left()}</span></p>` : ''}`, 'done');
   $('#share').onclick = async () => {
-    const text = `Goldilocks, ${short(day)}\n${name}: ${n}/500\n${l.map(x => ({ hot: '🔴', right: '🟡', cold: '🔵' })[colour(x)] + x[1]).join(' ')}\n${LINK}${live ? '' : '#' + iso(day)}`, say = $('.sent');
+    const text = `Goldilocks, ${short(day)}\n${name}: ${n}/500\n${l.map(x => ({ hot: '🔥', right: '🥣', cold: '🧊' })[colour(x)] + x[1]).join(' ')}\n${LINK}${live ? '' : '#' + iso(day)}`, say = $('.sent');
     if (navigator.share && matchMedia('(pointer:coarse)').matches) { try { return await navigator.share({ text }) } catch (e) { if (e.name === 'AbortError') return } }
     try { await navigator.clipboard.writeText(text); say.textContent = 'Copied. Paste it anywhere.' } catch (e) { say.innerHTML = `Copy this:<textarea readonly aria-label="Your score">${esc(text)}</textarea>`; $('textarea').select() }
   };
@@ -132,6 +146,6 @@ const fresh = () => { if (document.hidden) return; const c = document.body.class
 document.addEventListener('visibilitychange', fresh); setInterval(fresh, 2e4); addEventListener('hashchange', route);
 // the name at the top always goes to the front page
 document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.logo') && !e.metaKey && !e.ctrlKey) { e.preventDefault(); clean(location.hash.length > 1); day = seen = today(); set = setFor(day); home() } });
-self.G50 = { judge, Q, load, points, nearest, path, setFor, gap, kind, DAYS, plan, FIRST, today, shown };
+self.G50 = { judge, Q, load, points, nearest, path, setFor, gap, kind, DAYS, plan, FIRST, today, shown, bowl, heat, bowls, verdict };
 route();
 })();

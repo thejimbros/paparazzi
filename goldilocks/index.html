@@ -7,10 +7,10 @@
 <meta name="description" content="100 people were asked the same question. Find the answer exactly 50 of them gave. Five questions and a new theme every day.">
 <meta property="og:title" content="Goldilocks">
 <meta property="og:description" content="100 people were asked the same question. Find the answer exactly 50 of them gave. Five questions and a new theme every day.">
-<meta property="og:image" content="https://thejimbros.github.io/paparazzi/goldilocks/cover.png">
+<meta property="og:image" content="https://thejimbros.github.io/paparazzi/goldilocks/cover.png?v=5">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffc52e">
-<link rel="icon" href="icon.png">
+<link rel="icon" href="icon.png?v=5">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap">
 <style>
@@ -35,15 +35,21 @@ a.btn{display:grid;place-items:center;text-align:center;text-decoration:none}
 .home .theme{margin-bottom:18px}
 .how{margin-top:44px}.how p{margin-top:16px;max-width:46ch}.how .small{font-size:16px}
 .how h2{font-weight:700;font-size:19px;margin-bottom:12px}
-/* the measuring columns, on the front page and at the end */
-.cols{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;position:relative}
-.col{height:190px;background:var(--soft);border:3px solid var(--ink);border-radius:12px;overflow:hidden;position:relative}
-.col i{position:absolute;inset:auto 0 0;height:calc(var(--p)*1%);background:var(--c)}
-.col b{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:clamp(28px,9vw,44px);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.cols::after{content:"";position:absolute;left:-8px;right:-8px;top:50%;border-top:3px dashed var(--ink)}
-.cols .col b{padding-bottom:88px}
+/* the porridge. --c is the heat, the rest are how much steam, boil, spill and ice to show */
+.bowl{display:block;width:100%;overflow:visible}
+.bowl path,.bowl ellipse,.bowl circle,.bowl rect{stroke:var(--ink);stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+.rim{fill:#e8d6ae}.body{fill:var(--soft)}.oats{fill:#f0cf8e;stroke-width:4!important}@supports (color:color-mix(in srgb,red,blue)){.oats{fill:color-mix(in srgb,#f0cf8e,#d3e6f2 calc(var(--ice)*75%))}}.flecks{fill:none;stroke:#b98a4a!important;stroke-width:3.5!important}
+.steam path{fill:none;stroke:#fff;stroke-width:9;animation:waft 2.2s ease-in-out infinite alternate}.steam path:nth-child(2){animation-delay:-1.3s}.steam path:nth-child(3){animation-delay:-.6s}.steam{opacity:var(--steam)}
+.boil{opacity:var(--boil)}.boil circle{fill:#f7dca6;stroke-width:4!important;transform-box:fill-box;transform-origin:50% 100%;animation:blip .7s ease-in-out infinite alternate}.boil circle:nth-child(2n){animation-delay:-.4s}.boil circle:nth-child(3){animation-delay:-.2s}
+.over{fill:#f0cf8e;stroke-width:4!important;opacity:min(1,var(--over)*4);transform-origin:0 97px;transform:scaleY(calc(.3 + var(--over)*.7))}
+.ice{opacity:min(1,var(--ice)*9);transform-origin:0 97px;transform:scaleY(calc(.25 + var(--ice)*.75))}.ice path,.cube rect{fill:#e2f3ff;stroke-width:4!important}.cube{opacity:var(--cube)}
+.spoon{display:none}.best .spoon{display:block}.spoon path{stroke-width:18!important}.spoon path+path{stroke:#fff!important;stroke-width:7!important}
+.num{font-weight:800;font-size:80px;letter-spacing:-.05em;fill:var(--ink);font-variant-numeric:tabular-nums}.full .num{font-size:68px}
+@keyframes waft{from{transform:translateY(5px)}to{transform:translateY(-5px)}}
+@keyframes blip{from{transform:scale(.55)}}
+.bowls{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.pot{background:var(--c);border:3px solid var(--ink);border-radius:14px;padding:14px 5px 9px;overflow:hidden}
 .hot{--c:var(--hot)}.right{--c:var(--gold)}.cold{--c:var(--cold)}
-.home .right,.done .right{--c:#ffc52e}
 .caps{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-top:8px;text-align:center;line-height:1.2}
 .caps b{display:block;font-weight:700}.caps span{font-size:16px}
 /* a question */
@@ -57,14 +63,14 @@ a.btn{display:grid;place-items:center;text-align:center;text-decoration:none}
 .msg p{margin-bottom:10px}
 /* the drop */
 .reveal{position:fixed;inset:0;height:100vh;height:100dvh;display:grid;grid-template-rows:minmax(190px,1fr) auto;background:#fff}
-.stage{container-type:size;position:relative;overflow:hidden;background:var(--soft);cursor:pointer}
-.fill{position:absolute;inset:0;background:var(--hot);transition:background-color .25s}
-.num{transform-origin:0 100%}
-.stage.right .fill{background:var(--gold)}.stage.cold .fill{background:var(--cold)}
-.tick{position:absolute;right:0;height:0;width:18px;border-top:3px solid var(--ink)}
-.tick.mid{width:100%;border-top-width:4px;border-top-style:dashed}
-.tick.mid b{position:absolute;right:26px;bottom:4px;font-weight:800;font-size:24px;line-height:1}
-.num{position:absolute;left:20px;bottom:calc(50% + 3cqh);font-weight:800;font-size:min(48cqw,54cqh);line-height:.74;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.stage{container-type:size;position:relative;overflow:hidden;background:var(--c);cursor:pointer}
+.stage .bowl{position:absolute;left:18px;top:6cqh;width:calc(100% - 112px);height:89cqh}
+.therm{position:absolute;right:30px;top:7cqh;bottom:calc(6cqh + 32px);width:26px;background:var(--soft);border:4px solid var(--ink);border-bottom:0;border-radius:13px 13px 0 0}
+.therm i{position:absolute;inset:auto 4px 0;height:calc(var(--level)*1%);background:var(--ink);border-radius:5px 5px 0 0}
+.therm::after{content:"";position:absolute;left:-13px;top:calc(100% - 6px);width:44px;height:44px;border-radius:50%;background:var(--ink)}
+.therm u{position:absolute;right:-14px;width:8px;height:3px;margin-bottom:-1px;background:var(--ink)}
+.therm b{position:absolute;right:-18px;bottom:50%;width:72px;border-bottom:4px dashed var(--ink);margin-bottom:-2px;font-weight:800;font-size:22px;line-height:1.1;text-align:left}
+.shake .bowl{animation:shake .14s linear infinite alternate}@keyframes shake{from{transform:rotate(-.7deg)}to{transform:rotate(.7deg) translateY(-2px)}}
 .panel{padding:20px 22px max(20px,env(safe-area-inset-bottom));border-top:5px solid var(--ink);min-height:346px;display:flex;flex-direction:column}
 .wait b{display:block;font-weight:800;font-size:clamp(27px,7.800vw,38px);line-height:1.05;letter-spacing:-.03em;margin-top:4px;overflow-wrap:anywhere}
 .after{display:flex;flex-direction:column;flex:1}
@@ -77,15 +83,16 @@ a.btn{display:grid;place-items:center;text-align:center;text-decoration:none}
 .near li span{overflow-wrap:anywhere}.near li b{font-weight:800;font-variant-numeric:tabular-nums}
 .panel .btn{margin-top:auto}
 .after>*{animation:up .35s both cubic-bezier(.2,.9,.3,1)}.after>*:nth-child(2){animation-delay:.12s}.after>*:nth-child(3){animation-delay:.2s}
-.still.best .num{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
-@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.12)}}
+.still.best .bowl{animation:pop .5s .12s cubic-bezier(.2,1.6,.4,1)}.still .spoon{animation:plop .3s cubic-bezier(.5,0,.9,.6) both}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.05,.95)}}
+@keyframes plop{from{transform:translate(70px,-150px)}}
 @keyframes up{from{opacity:0;transform:translateY(12px)}}
 /* the end */
 .done .theme{margin-top:3vh;font-size:22px}
 .done h1{font-size:clamp(84px,27vw,168px);margin-top:14px;font-variant-numeric:tabular-nums;line-height:.82}
 .done h1 small{font-size:.26em;letter-spacing:-.02em;font-weight:700;margin-left:.2em}
 .done .big{margin:14px 0 26px}
-.done .col{height:150px}.done .cols .col b{padding-bottom:70px}
+.done .bowls{gap:6px}.done .pot{padding:10px 2px 6px;border-radius:12px}
 .done #share{margin-top:24px}.done .next{margin-top:28px;font-size:17px;font-weight:500}.done .next b{margin:2px 0 4px}
 .sent{font-weight:700}.sent:not(:empty){margin:10px 0}
 textarea{width:100%;height:120px;margin-top:8px;padding:12px;font-size:16px;border:3px solid var(--ink);border-radius:14px;background:#fff}
@@ -110,16 +117,17 @@ textarea{width:100%;height:120px;margin-top:8px;padding:12px;font-size:16px;bord
 .all li:last-child a{border-bottom:3px solid var(--ink)}
 .all b{font-weight:800;font-size:23px;line-height:1.1;letter-spacing:-.02em;overflow-wrap:anywhere;grid-column:1}.all span{grid-column:1;font-size:16px;margin-top:2px}
 .all a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
-.all i{grid-area:1/2/3/3;display:flex;gap:3px}.all u{width:14px;height:32px;border:2px solid var(--ink);border-radius:4px;background:linear-gradient(0deg,var(--c) calc(var(--p)*1%),var(--soft) 0)}
+.all i{grid-area:1/2/3/3;display:flex;gap:3px}.all u{width:19px;height:14px;border:2px solid var(--ink);border-radius:2px 2px 9px 9px;background:var(--c)}
+.runs{margin-top:22px}.split{display:flex;height:22px;border:3px solid var(--ink);border-radius:8px;overflow:hidden}.split i{background:var(--c)}.split .right{--c:#ffdf8a}.runs p{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:16px}.runs b{font-weight:800}
 .all strong{grid-area:1/3/3/4;text-align:right;font-weight:800;font-size:23px;font-variant-numeric:tabular-nums}
 @media (min-width:860px){
 .home main{max-width:1080px;display:grid;grid-template-columns:1.15fr 1fr;gap:80px;align-items:center;min-height:100vh;padding:40px}
-.home h1{margin-top:0;font-size:112px}.home .btn{max-width:340px}.how{margin-top:0}.home .col{height:260px}.home .cols .col b{padding-bottom:120px;font-size:56px}
+.home h1{margin-top:0;font-size:112px}.home .btn{max-width:340px}.how{margin-top:0}.home .pot{padding:22px 8px 14px}
 }
 @media (min-width:760px),(orientation:landscape) and (max-height:560px){
 .reveal{grid-template-rows:none;grid-template-columns:1.25fr minmax(320px,1fr)}
 .panel{border-top:0;border-left:5px solid var(--ink);padding:32px;overflow:auto;min-height:0}.panel>*{margin:auto 0;flex:none}
-.panel .btn{margin-top:10px}.num{left:32px}
+.panel .btn{margin-top:10px}.stage .bowl{left:5%;width:calc(95% - 118px);top:12cqh;height:76cqh}.therm{right:38px;top:12cqh;bottom:calc(12cqh + 32px)}
 }
 @media (max-height:560px) and (orientation:landscape){.panel{padding:16px 22px}.near{margin:10px 0 12px}.near li:nth-child(3){display:none}.panel .btn{min-height:52px;margin-top:0}}
 @media (min-width:760px) and (min-height:561px){.wait b{font-size:52px}.ask .theme{margin-top:14vh}.ver{display:block}.ver h2{font-size:52px}.ver b{display:block;margin-top:12px;font-size:28px}.near{margin:28px 0 30px}.near li{font-size:20px;padding:8px 0}}
@@ -128,7 +136,7 @@ textarea{width:100%;height:120px;margin-top:8px;padding:12px;font-size:16px;bord
 </head>
 <body>
 <main></main>
-<script src="questions.js?v=4"></script>
-<script src="game.js?v=4"></script>
+<script src="questions.js?v=5"></script>
+<script src="game.js?v=5"></script>
 </body>
 </html>
