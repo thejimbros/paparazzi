@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Goldilocks</title>
-<meta name="description" content="100 people were asked the same question. Find the answer exactly 50 of them gave. Five questions a day.">
+<meta name="description" content="100 people were asked the same question. Find the answer exactly 50 of them gave. Five questions and a new theme every day.">
 <meta property="og:title" content="Goldilocks">
-<meta property="og:description" content="100 people were asked the same question. Find the answer exactly 50 of them gave. Five questions a day.">
+<meta property="og:description" content="100 people were asked the same question. Find the answer exactly 50 of them gave. Five questions and a new theme every day.">
 <meta property="og:image" content="https://thejimbros.github.io/paparazzi/goldilocks/cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffc52e">
@@ -23,12 +23,16 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 main{max-width:620px;margin:0 auto;padding:18px 20px 56px}
 header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700}
-.logo{font-weight:800;font-size:22px;letter-spacing:-.02em}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.02em;color:inherit;text-decoration:none}.logo:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
 h1{font-weight:800;letter-spacing:-.04em;line-height:.95;word-spacing:.05em;text-wrap:balance}
 .btn{display:block;width:100%;min-height:60px;padding:12px 24px;border:0;border-radius:16px;background:var(--ink);color:#fff;font-weight:700;font-size:20px}
 .btn:hover{background:#48291f}
+a.btn{display:grid;place-items:center;text-align:center;text-decoration:none}
+.btn.two{margin-top:10px;background:none;color:var(--ink);border:3px solid var(--ink)}.btn.two:hover{background:var(--soft)}
+.theme{font-weight:700;font-size:18px;line-height:1.25}.theme b{display:block;font-weight:800;font-size:31px;line-height:1.05;letter-spacing:-.03em}
 .home h1{font-size:clamp(58px,17.800vw,128px);margin-top:7vh}
 .big{font-size:23px;line-height:1.28;margin:16px 0 24px;max-width:30ch;text-wrap:pretty}
+.home .theme{margin-bottom:18px}
 .how{margin-top:44px}.how p{margin-top:16px;max-width:46ch}.how .small{font-size:16px}
 .how h2{font-weight:700;font-size:19px;margin-bottom:12px}
 /* the measuring columns, on the front page and at the end */
@@ -43,7 +47,8 @@ h1{font-weight:800;letter-spacing:-.04em;line-height:.95;word-spacing:.05em;text
 .caps{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-top:8px;text-align:center;line-height:1.2}
 .caps b{display:block;font-weight:700}.caps span{font-size:16px}
 /* a question */
-.ask h1{font-size:clamp(40px,11.500vw,68px);margin:6vh 0 26px}
+.ask .theme{margin-top:6vh}
+.ask h1{font-size:clamp(40px,11.500vw,68px);margin:8px 0 26px}.ask h1.lots{font-size:clamp(34px,9.700vw,58px)}
 .ask input{width:100%;height:66px;padding:0 18px;font-size:24px;font-weight:700;background:#fff;border:3px solid var(--ink);border-radius:16px}
 .ask input::placeholder{color:#765f55;font-weight:500}
 .ask .btn{margin-top:10px}
@@ -58,7 +63,7 @@ h1{font-weight:800;letter-spacing:-.04em;line-height:.95;word-spacing:.05em;text
 .stage.right .fill{background:var(--gold)}.stage.cold .fill{background:var(--cold)}
 .tick{position:absolute;right:0;height:0;width:18px;border-top:3px solid var(--ink)}
 .tick.mid{width:100%;border-top-width:4px;border-top-style:dashed}
-.tick.mid b{position:absolute;right:14px;bottom:4px;font-weight:800;font-size:24px;line-height:1}
+.tick.mid b{position:absolute;right:26px;bottom:4px;font-weight:800;font-size:24px;line-height:1}
 .num{position:absolute;left:20px;bottom:calc(50% + 3cqh);font-weight:800;font-size:min(48cqw,54cqh);line-height:.74;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
 .panel{padding:20px 22px max(20px,env(safe-area-inset-bottom));border-top:5px solid var(--ink);min-height:346px;display:flex;flex-direction:column}
 .wait b{display:block;font-weight:800;font-size:clamp(27px,7.800vw,38px);line-height:1.05;letter-spacing:-.03em;margin-top:4px;overflow-wrap:anywhere}
@@ -76,12 +81,13 @@ h1{font-weight:800;letter-spacing:-.04em;line-height:.95;word-spacing:.05em;text
 @keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.12)}}
 @keyframes up{from{opacity:0;transform:translateY(12px)}}
 /* the end */
-.done h1{font-size:clamp(84px,27vw,168px);margin-top:3vh;font-variant-numeric:tabular-nums;line-height:.82}
+.done .theme{margin-top:3vh;font-size:22px}
+.done h1{font-size:clamp(84px,27vw,168px);margin-top:14px;font-variant-numeric:tabular-nums;line-height:.82}
 .done h1 small{font-size:.26em;letter-spacing:-.02em;font-weight:700;margin-left:.2em}
 .done .big{margin:14px 0 26px}
 .done .col{height:150px}.done .cols .col b{padding-bottom:70px}
-.done .btn{margin-top:24px}
-.sent{min-height:26px;margin-top:10px;font-weight:700}
+.done #share{margin-top:24px}.done .next{margin-top:28px;font-size:17px;font-weight:500}.done .next b{margin:2px 0 4px}
+.sent{font-weight:700}.sent:not(:empty){margin:10px 0}
 textarea{width:100%;height:120px;margin-top:8px;padding:12px;font-size:16px;border:3px solid var(--ink);border-radius:14px;background:#fff}
 .list{margin-top:22px}.list>p{margin-bottom:10px}
 .list details{border-top:3px solid var(--ink)}
@@ -96,9 +102,19 @@ textarea{width:100%;height:120px;margin-top:8px;padding:12px;font-size:16px;bord
 .list .right{--c:#ffb300}.list li.me{outline:3px solid var(--ink);outline-offset:-3px;font-weight:700}
 .list li.line{margin-top:13px;position:relative}.list li.line::before{content:"";position:absolute;left:0;right:0;top:-10px;border-top:3px dashed var(--ink)}
 .fact{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:12px;margin-top:4px;border-top:3px solid var(--ink);padding-top:16px}.fact div{font-size:16px}.fact b{display:block;font-weight:800;font-size:28px;line-height:1.1}
+/* the archive */
+.days h1{font-size:clamp(46px,13.500vw,84px);margin:5vh 0 24px}
+.all h2{font-weight:800;font-size:19px;margin:34px 0 8px}
+.all ul{list-style:none;padding:0}
+.all a{display:grid;grid-template-columns:1fr auto 74px;column-gap:12px;align-items:center;padding:12px 0;border-top:3px solid var(--ink);color:inherit;text-decoration:none}
+.all li:last-child a{border-bottom:3px solid var(--ink)}
+.all b{font-weight:800;font-size:23px;line-height:1.1;letter-spacing:-.02em;overflow-wrap:anywhere;grid-column:1}.all span{grid-column:1;font-size:16px;margin-top:2px}
+.all a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.all i{grid-area:1/2/3/3;display:flex;gap:3px}.all u{width:14px;height:32px;border:2px solid var(--ink);border-radius:4px;background:linear-gradient(0deg,var(--c) calc(var(--p)*1%),var(--soft) 0)}
+.all strong{grid-area:1/3/3/4;text-align:right;font-weight:800;font-size:23px;font-variant-numeric:tabular-nums}
 @media (min-width:860px){
 .home main{max-width:1080px;display:grid;grid-template-columns:1.15fr 1fr;gap:80px;align-items:center;min-height:100vh;padding:40px}
-.home h1{margin-top:0;font-size:112px}.home .btn{width:auto;min-width:240px}.how{margin-top:0}.home .col{height:260px}.home .cols .col b{padding-bottom:120px;font-size:56px}
+.home h1{margin-top:0;font-size:112px}.home .btn{max-width:340px}.how{margin-top:0}.home .col{height:260px}.home .cols .col b{padding-bottom:120px;font-size:56px}
 }
 @media (min-width:760px),(orientation:landscape) and (max-height:560px){
 .reveal{grid-template-rows:none;grid-template-columns:1.25fr minmax(320px,1fr)}
@@ -106,13 +122,13 @@ textarea{width:100%;height:120px;margin-top:8px;padding:12px;font-size:16px;bord
 .panel .btn{margin-top:10px}.num{left:32px}
 }
 @media (max-height:560px) and (orientation:landscape){.panel{padding:16px 22px}.near{margin:10px 0 12px}.near li:nth-child(3){display:none}.panel .btn{min-height:52px;margin-top:0}}
-@media (min-width:760px) and (min-height:561px){.wait b{font-size:52px}.ask h1{margin-top:14vh}.ver{display:block}.ver h2{font-size:52px}.ver b{display:block;margin-top:12px;font-size:28px}.near{margin:28px 0 30px}.near li{font-size:20px;padding:8px 0}}
+@media (min-width:760px) and (min-height:561px){.wait b{font-size:52px}.ask .theme{margin-top:14vh}.ver{display:block}.ver h2{font-size:52px}.ver b{display:block;margin-top:12px;font-size:28px}.near{margin:28px 0 30px}.near li{font-size:20px;padding:8px 0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main></main>
-<script src="questions.js"></script>
-<script src="game.js"></script>
+<script src="questions.js?v=4"></script>
+<script src="game.js?v=4"></script>
 </body>
 </html>
