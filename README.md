@@ -1,18 +1,18 @@
 # Paparazzi
 
-A daily celebrity trivia game. There is one question a day and you need ten different answers. Vic, a rival photographer, takes the most famous names before each shot and keeps going while you think.
+A daily celebrity trivia game. You get seven prompts a day and 25 seconds for each. The rarer your answer, the more your shot is worth.
 
 **Play:** https://thejimbros.github.io/paparazzi/
 
 | Rarity | Points |
 | --- | --- |
-| Common | 2 |
-| Red Carpet | 4 |
-| Backstage | 6 |
-| Exclusive | 8 |
-| VIP | 10 |
+| Common | 20 |
+| Red Carpet | 40 |
+| Backstage | 60 |
+| Exclusive | 80 |
+| VIP | 100 |
 
-A perfect day is 100. Everyone gets the same question, and a new one arrives at midnight local time.
+A perfect day is 700. Everyone gets the same seven prompts, and a new set arrives at midnight local time.
 
 ## Files
 
@@ -26,7 +26,7 @@ A perfect day is 100. Everyone gets the same question, and a new one arrives at 
 
 Each block in `answers.js` is one prompt. The first line is `@group|prompt|note`. The next five lines are the answers from Common to VIP, separated by `;`. Add other spellings after `=`, like `Dwayne Johnson=The Rock`.
 
-The names on each line run from most to least famous, because Vic works down the list in order. The game uses the prompts that have at least 110 answers. Adding or removing one changes the order of upcoming days.
+Each day uses one prompt from each group, A to G. Adding or removing a prompt changes the order of upcoming days.
 
 ## 100 Ducks
 
