@@ -48,12 +48,13 @@ h1{font-weight:800;letter-spacing:-.04em;line-height:.95;word-spacing:.05em;text
 .ask input::placeholder{color:#765f55;font-weight:500}
 .ask .btn{margin-top:10px}
 .msg{min-height:60px;margin-top:14px;font-weight:700;font-size:18px;overflow-wrap:anywhere}
-.msg button{min-height:46px;padding:6px 18px;margin:0 8px 0 0;border:3px solid var(--ink);border-radius:13px;background:#fff;font-weight:700}
+.msg button{min-height:46px;padding:6px 18px;margin:0 8px 8px 0;border:3px solid var(--ink);border-radius:13px;background:#fff;font-weight:700}
 .msg p{margin-bottom:10px}
 /* the drop */
 .reveal{position:fixed;inset:0;height:100vh;height:100dvh;display:grid;grid-template-rows:minmax(190px,1fr) auto;background:#fff}
 .stage{container-type:size;position:relative;overflow:hidden;background:var(--soft);cursor:pointer}
 .fill{position:absolute;inset:0;background:var(--hot);transition:background-color .25s}
+.num{transform-origin:0 100%}
 .stage.right .fill{background:var(--gold)}.stage.cold .fill{background:var(--cold)}
 .tick{position:absolute;right:0;height:0;width:18px;border-top:3px solid var(--ink)}
 .tick.mid{width:100%;border-top-width:4px;border-top-style:dashed}
@@ -71,6 +72,8 @@ h1{font-weight:800;letter-spacing:-.04em;line-height:.95;word-spacing:.05em;text
 .near li span{overflow-wrap:anywhere}.near li b{font-weight:800;font-variant-numeric:tabular-nums}
 .panel .btn{margin-top:auto}
 .after>*{animation:up .35s both cubic-bezier(.2,.9,.3,1)}.after>*:nth-child(2){animation-delay:.12s}.after>*:nth-child(3){animation-delay:.2s}
+.still.best .num{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.12)}}
 @keyframes up{from{opacity:0;transform:translateY(12px)}}
 /* the end */
 .done h1{font-size:clamp(84px,27vw,168px);margin-top:3vh;font-variant-numeric:tabular-nums;line-height:.82}
@@ -80,11 +83,19 @@ h1{font-weight:800;letter-spacing:-.04em;line-height:.95;word-spacing:.05em;text
 .done .btn{margin-top:24px}
 .sent{min-height:26px;margin-top:10px;font-weight:700}
 textarea{width:100%;height:120px;margin-top:8px;padding:12px;font-size:16px;border:3px solid var(--ink);border-radius:14px;background:#fff}
-.list{list-style:none;padding:0;margin-top:14px}
-.list li{padding:14px 0;border-top:3px solid var(--ink);display:grid;grid-template-columns:1fr auto;gap:2px 14px}
-.list b{font-weight:800;font-size:21px;line-height:1.15;overflow-wrap:anywhere}.list b+b{font-variant-numeric:tabular-nums}
-.list span{grid-column:1/-1;font-size:16px}
-.fact{display:flex;gap:28px;margin-top:4px}.fact div{font-size:16px}.fact b{display:block;font-weight:800;font-size:28px;line-height:1.1}
+.list{margin-top:22px}.list>p{margin-bottom:10px}
+.list details{border-top:3px solid var(--ink)}
+.list summary{padding:13px 0;display:grid;grid-template-columns:1fr auto;gap:2px 14px;cursor:pointer;list-style:none}
+.list summary::-webkit-details-marker{display:none}
+.list summary b{font-weight:800;font-size:23px;line-height:1.15;overflow-wrap:anywhere}.list summary b+b{font-variant-numeric:tabular-nums}
+.list summary span{grid-column:1/-1;font-size:16px}
+.list summary:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:3px}
+.list ol{list-style:none;padding:0;margin:4px 0 22px;display:grid;gap:3px}
+.list li{display:flex;justify-content:space-between;gap:12px;padding:5px 12px;border-radius:7px;font-size:17px;background:linear-gradient(90deg,var(--c) calc(var(--p)*1%),var(--soft) 0)}
+.list li span{overflow-wrap:anywhere}.list li b{font-weight:800;font-variant-numeric:tabular-nums}
+.list .right{--c:#ffb300}.list li.me{outline:3px solid var(--ink);outline-offset:-3px;font-weight:700}
+.list li.line{margin-top:13px;position:relative}.list li.line::before{content:"";position:absolute;left:0;right:0;top:-10px;border-top:3px dashed var(--ink)}
+.fact{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:12px;margin-top:4px;border-top:3px solid var(--ink);padding-top:16px}.fact div{font-size:16px}.fact b{display:block;font-weight:800;font-size:28px;line-height:1.1}
 @media (min-width:860px){
 .home main{max-width:1080px;display:grid;grid-template-columns:1.15fr 1fr;gap:80px;align-items:center;min-height:100vh;padding:40px}
 .home h1{margin-top:0;font-size:112px}.home .btn{width:auto;min-width:240px}.how{margin-top:0}.home .col{height:260px}.home .cols .col b{padding-bottom:120px;font-size:56px}
