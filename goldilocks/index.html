@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Goldilocks</title>
+<script>
+// the game has moved. Go there once it is live, keeping the day in the link; until then this copy still works
+fetch("/goldilocks/game.js", { method: "HEAD", cache: "no-store" }).then(r => { if (r.ok) location.replace("/goldilocks/" + location.hash) }).catch(() => { });
+</script>
 <meta name="description" content="100 people were asked the same question. Find the answer exactly 50 of them gave. Five questions and a new theme every day.">
 <meta property="og:title" content="Goldilocks">
 <meta property="og:description" content="100 people were asked the same question. Find the answer exactly 50 of them gave. Five questions and a new theme every day.">

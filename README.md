@@ -64,13 +64,4 @@ One picture with 12 everyday things in it (animals, foods or sayings), each draw
 
 ## Goldilocks
 
-In `goldilocks/`: https://thejimbros.github.io/paparazzi/goldilocks/
-
-Five questions a day, played alone. 100 imaginary people were asked the same question, and you want the answer exactly 50 of them gave. The answer closest to 50 always scores 100, and every person further away than that costs 2, so any day can reach 500.
-
-- `questions.js` holds the days in order, starting from 18 December 2026. A line starting with `# ` names the day's theme, then come five questions. Each question is one line, then one line of answers separated by `;`. Other wordings go after `=`, and the number after `~` is how many of the 100 say it. A question ending in `?` is shown as it is, and anything else gets "Name" in front.
-- A theme ending in `!` belongs to its date (Boxing Day, Valentine's Day). There are 60 days, which lasts until 15 February 2027. After that the days come round again without the dated ones. Add new days at the end, and don't reorder or remove days that have already been played.
-- The archive is at `#days`, and every day has its own link, such as `#2026-12-19`. Days after today can't be opened. Days played late don't count towards days in a row.
-- `bowl` and `heat` in `game.js` draw the porridge at any temperature from 0 to 100: spilling and bubbling when lots of people said it, ice when hardly anyone did. Answers worth 90 points or more get the gold bowl, and the best answer gets a spoon. `cover.png` and `icon.png` are made from the same drawing.
-- The numbers are estimates, not a survey. How many answers each person gives in total was checked against the averages in Castro, Curley and Hertzog (2021), https://doi.org/10.3758/s13428-020-01454-9, for the questions that overlap.
-- `game.js` is the game, `index.html` the page and styles. When `game.js` or `questions.js` changes, raise both `?v=` numbers in `index.html` so nobody gets a mix of old and new files.
+Moved to its own repository, https://github.com/thejimbros/goldilocks, and its own address, https://thejimbros.github.io/goldilocks/. The copy in `goldilocks/` sends people there as soon as that address is live. Make changes in the new repository, not here.
