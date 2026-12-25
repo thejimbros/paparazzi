@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Goldilocks</title>
+<meta name="description" content="100 people were asked the same question. Find the answer exactly 50 of them gave. Five questions a day.">
+<meta property="og:title" content="Goldilocks">
+<meta property="og:description" content="100 people were asked the same question. Find the answer exactly 50 of them gave. Five questions a day.">
+<meta property="og:image" content="https://thejimbros.github.io/paparazzi/goldilocks/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc52e">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap">
+<style>
+:root{--ink:#2a1712;--gold:#ffc52e;--hot:#ff6a4d;--cold:#8fc7ff;--soft:#fff4d9}
+*{box-sizing:border-box;margin:0}
+html{background:var(--gold);-webkit-text-size-adjust:100%}
+body{font:500 17px/1.4 "Bricolage Grotesque",Arial,sans-serif;color:var(--ink);background:var(--gold);min-height:100vh;min-height:100dvh}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+main{max-width:620px;margin:0 auto;padding:18px 20px 56px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.02em}
+h1{font-weight:800;letter-spacing:-.04em;line-height:.95;word-spacing:.05em;text-wrap:balance}
+.btn{display:block;width:100%;min-height:60px;padding:12px 24px;border:0;border-radius:16px;background:var(--ink);color:#fff;font-weight:700;font-size:20px}
+.btn:hover{background:#48291f}
+.home h1{font-size:clamp(58px,17.800vw,128px);margin-top:7vh}
+.big{font-size:23px;line-height:1.28;margin:16px 0 24px;max-width:30ch;text-wrap:pretty}
+.how{margin-top:44px}.how p{margin-top:16px;max-width:46ch}.how .small{font-size:16px}
+.how h2{font-weight:700;font-size:19px;margin-bottom:12px}
+/* the measuring columns, on the front page and at the end */
+.cols{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;position:relative}
+.col{height:190px;background:var(--soft);border:3px solid var(--ink);border-radius:12px;overflow:hidden;position:relative}
+.col i{position:absolute;inset:auto 0 0;height:calc(var(--p)*1%);background:var(--c)}
+.col b{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:clamp(28px,9vw,44px);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.cols::after{content:"";position:absolute;left:-8px;right:-8px;top:50%;border-top:3px dashed var(--ink)}
+.cols .col b{padding-bottom:88px}
+.hot{--c:var(--hot)}.right{--c:var(--gold)}.cold{--c:var(--cold)}
+.home .right,.done .right{--c:#ffc52e}
+.caps{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-top:8px;text-align:center;line-height:1.2}
+.caps b{display:block;font-weight:700}.caps span{font-size:16px}
+/* a question */
+.ask h1{font-size:clamp(40px,11.500vw,68px);margin:6vh 0 26px}
+.ask input{width:100%;height:66px;padding:0 18px;font-size:24px;font-weight:700;background:#fff;border:3px solid var(--ink);border-radius:16px}
+.ask input::placeholder{color:#765f55;font-weight:500}
+.ask .btn{margin-top:10px}
+.msg{min-height:60px;margin-top:14px;font-weight:700;font-size:18px;overflow-wrap:anywhere}
+.msg button{min-height:46px;padding:6px 18px;margin:0 8px 0 0;border:3px solid var(--ink);border-radius:13px;background:#fff;font-weight:700}
+.msg p{margin-bottom:10px}
+/* the drop */
+.reveal{position:fixed;inset:0;height:100vh;height:100dvh;display:grid;grid-template-rows:minmax(190px,1fr) auto;background:#fff}
+.stage{container-type:size;position:relative;overflow:hidden;background:var(--soft);cursor:pointer}
+.fill{position:absolute;inset:0;background:var(--hot);transition:background-color .25s}
+.stage.right .fill{background:var(--gold)}.stage.cold .fill{background:var(--cold)}
+.tick{position:absolute;right:0;height:0;width:18px;border-top:3px solid var(--ink)}
+.tick.mid{width:100%;border-top-width:4px;border-top-style:dashed}
+.tick.mid b{position:absolute;right:14px;bottom:4px;font-weight:800;font-size:24px;line-height:1}
+.num{position:absolute;left:20px;bottom:calc(50% + 3cqh);font-weight:800;font-size:min(48cqw,54cqh);line-height:.74;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.panel{padding:20px 22px max(20px,env(safe-area-inset-bottom));border-top:5px solid var(--ink);min-height:346px;display:flex;flex-direction:column}
+.wait b{display:block;font-weight:800;font-size:clamp(27px,7.800vw,38px);line-height:1.05;letter-spacing:-.03em;margin-top:4px;overflow-wrap:anywhere}
+.after{display:flex;flex-direction:column;flex:1}
+.ver{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.ver h2{font-weight:800;font-size:clamp(27px,7.800vw,38px);line-height:1;letter-spacing:-.03em}
+.ver b{font-weight:800;font-size:24px;white-space:nowrap}
+.near{margin:14px 0 18px}.near p{margin-bottom:6px}
+.near ul{list-style:none;padding:0}
+.near li{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:18px;padding:5px 0;border-top:2px solid var(--soft)}
+.near li span{overflow-wrap:anywhere}.near li b{font-weight:800;font-variant-numeric:tabular-nums}
+.panel .btn{margin-top:auto}
+.after>*{animation:up .35s both cubic-bezier(.2,.9,.3,1)}.after>*:nth-child(2){animation-delay:.12s}.after>*:nth-child(3){animation-delay:.2s}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+/* the end */
+.done h1{font-size:clamp(84px,27vw,168px);margin-top:3vh;font-variant-numeric:tabular-nums;line-height:.82}
+.done h1 small{font-size:.26em;letter-spacing:-.02em;font-weight:700;margin-left:.2em}
+.done .big{margin:14px 0 26px}
+.done .col{height:150px}.done .cols .col b{padding-bottom:70px}
+.done .btn{margin-top:24px}
+.sent{min-height:26px;margin-top:10px;font-weight:700}
+textarea{width:100%;height:120px;margin-top:8px;padding:12px;font-size:16px;border:3px solid var(--ink);border-radius:14px;background:#fff}
+.list{list-style:none;padding:0;margin-top:14px}
+.list li{padding:14px 0;border-top:3px solid var(--ink);display:grid;grid-template-columns:1fr auto;gap:2px 14px}
+.list b{font-weight:800;font-size:21px;line-height:1.15;overflow-wrap:anywhere}.list b+b{font-variant-numeric:tabular-nums}
+.list span{grid-column:1/-1;font-size:16px}
+.fact{display:flex;gap:28px;margin-top:4px}.fact div{font-size:16px}.fact b{display:block;font-weight:800;font-size:28px;line-height:1.1}
+@media (min-width:860px){
+.home main{max-width:1080px;display:grid;grid-template-columns:1.15fr 1fr;gap:80px;align-items:center;min-height:100vh;padding:40px}
+.home h1{margin-top:0;font-size:112px}.home .btn{width:auto;min-width:240px}.how{margin-top:0}.home .col{height:260px}.home .cols .col b{padding-bottom:120px;font-size:56px}
+}
+@media (min-width:760px),(orientation:landscape) and (max-height:560px){
+.reveal{grid-template-rows:none;grid-template-columns:1.25fr minmax(320px,1fr)}
+.panel{border-top:0;border-left:5px solid var(--ink);padding:32px;overflow:auto;min-height:0}.panel>*{margin:auto 0;flex:none}
+.panel .btn{margin-top:10px}.num{left:32px}
+}
+@media (max-height:560px) and (orientation:landscape){.panel{padding:16px 22px}.near{margin:10px 0 12px}.near li:nth-child(3){display:none}.panel .btn{min-height:52px;margin-top:0}}
+@media (min-width:760px) and (min-height:561px){.wait b{font-size:52px}.ask h1{margin-top:14vh}.ver{display:block}.ver h2{font-size:52px}.ver b{display:block;margin-top:12px;font-size:28px}.near{margin:28px 0 30px}.near li{font-size:20px;padding:8px 0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main></main>
+<script src="questions.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
