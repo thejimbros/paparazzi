@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    // One game is one group on one day: "20812-abc123" (days since 1970, then the group).
+    match /games/{game} {
+      function open() {
+        return game.matches('^[0-9]{5}-[a-z0-9]{4,12}$')
+          && math.abs(int(game.split('-')[0]) - math.floor(request.time.toMillis() / 86400000.0)) <= 1;
+      }
+      function claim(k) { return /databases/$(db)/documents/games/$(game)/claims/$(k); }
+
+      // A guess. Each player has five, numbered 0 to 4, and none can be changed or taken back.
+      match /tries/{id} {
+        allow read: if true;
+        allow create: if open()
+          && id.matches('^[a-z0-9]{10}_[0-4]$')
+          && request.resource.data.keys().hasOnly(['k', 'n', 'hit', 't'])
+          && request.resource.data.t == request.time
+          && request.resource.data.k is string
+          && request.resource.data.k.matches('^[a-z0-9]{1,60}$')
+          && request.resource.data.n is string
+          && request.resource.data.n.size() >= 1 && request.resource.data.n.size() <= 16
+          && (!game.matches('^[0-9]{5}-pub[0-9]+$') || request.resource.data.n.matches('^[0-9]{1,4}$'))
+          && (request.resource.data.hit == true
+              ? !exists(claim(request.resource.data.k)) && getAfter(claim(request.resource.data.k)).data.by == id
+              : request.resource.data.hit == false && exists(claim(request.resource.data.k)));
+      }
+
+      // The first guess at an answer makes its claim. A claim can only be made once.
+      match /claims/{k} {
+        allow create: if open()
+          && request.resource.data.keys().hasOnly(['by'])
+          && request.resource.data.by is string
+          && getAfter(/databases/$(db)/documents/games/$(game)/tries/$(request.resource.data.by)).data.k == k
+          && getAfter(/databases/$(db)/documents/games/$(game)/tries/$(request.resource.data.by)).data.hit == true
+          && !exists(/databases/$(db)/documents/games/$(game)/tries/$(request.resource.data.by));
+      }
+    }
+  }
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Taken</title>
+<meta name="description" content="One question a day, played with your friends. Say an answer first and it's yours. Say it second and you've wasted a guess.">
+<meta property="og:type" content="website"><meta property="og:title" content="Taken"><meta property="og:description" content="One question a day. Say it first and it's yours. Say it second and you've wasted a guess.">
+<meta property="og:url" content="https://thejimbros.github.io/paparazzi/taken/"><meta property="og:image" content="https://thejimbros.github.io/paparazzi/taken/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a7f98"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..150,500..900&family=Figtree:wght@400..800&display=swap">
+<style>
+:root{color-scheme:light;--pool:#0a7f98;--deck:#ffc6b0;--ink:#0b2f3a;--sun:#ffc22e;--red:#d9331f;--line:#d8e2e4;--d:Anybody,"Arial Black",Arial,sans-serif;--b:Figtree,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--deck);color:var(--ink);font:17px/1.5 var(--b);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,.logo{font-family:var(--d);font-weight:850;font-stretch:112%;line-height:1.04;text-wrap:balance}
+h2{font-size:22px;font-stretch:104%;margin-bottom:10px}h3{font-size:16px;font-weight:700;margin:18px 0 6px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 2px #fff}
+.btn{background:var(--sun);color:var(--ink);font-weight:750;font-size:18px;padding:11px 22px;border-radius:10px}
+.btn:hover{background:#ffd564}.btn:active{transform:translateY(1px)}.btn:disabled{opacity:.6;cursor:default}
+.btn.alt{background:#fff}.btn.small{font-size:16px;padding:6px 14px}.btn.wide{width:100%;margin-top:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}
+.small{font-size:15px;margin-top:8px}
+header{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--pool);color:#fff;padding:8px max(16px,calc(50vw - 540px))}
+header .logo{font-size:26px;font-stretch:135%;padding:0}header span{font-size:15px;font-weight:600;text-align:right;line-height:1.25}header .btn{color:var(--ink)}
+.pool{position:relative;background:var(--pool);color:#fff;overflow:hidden}
+.pool :focus-visible{outline-color:#fff;box-shadow:0 0 0 2px var(--ink)}
+.water{position:absolute;inset:-10%;width:120%;height:120%;animation:drift 16s ease-in-out infinite alternate}@keyframes drift{to{transform:translate(-26px,14px)}}
+/* cover */
+.cover .pool{padding:clamp(34px,7vh,72px) 20px clamp(96px,16vh,150px);text-align:center;border-bottom:12px solid #fff}
+.cover h1{position:relative;font-size:min(20.5vw,190px);font-stretch:125%;font-weight:900;line-height:.86;letter-spacing:-.03em}
+.lede{position:relative;font-size:clamp(20px,2.6vw,27px);line-height:1.3;font-weight:600;max-width:21em;margin:20px auto 0;text-wrap:balance}
+.ring{position:absolute;width:clamp(90px,13vw,170px);right:clamp(-20px,8vw,150px);bottom:-22px;animation:bob 6s ease-in-out infinite alternate}@keyframes bob{to{transform:translate(-18px,-10px) rotate(24deg)}}
+.beds{display:flex;justify-content:center;gap:clamp(8px,1.2vw,18px);margin-top:-74px;position:relative;overflow:hidden;padding:0 8px 8px}
+.beds svg{width:clamp(64px,7vw,92px);flex:none;height:auto;display:block}
+.beds .b2 .tw,.beds .b6 .tw,.new .tw{animation:flop .55s cubic-bezier(.3,1.3,.5,1) both;transform-origin:30px 24px}.beds .b2 .tw{animation-delay:.5s}.beds .b6 .tw{animation-delay:.9s}
+@keyframes flop{from{transform:translateY(-46px) scaleY(.1) rotate(7deg);opacity:0}}
+.zz{animation:zz 2.6s ease-in-out infinite alternate;transform-origin:30px 70px}@keyframes zz{to{transform:scale(1.025)}}
+.wrap{max-width:760px;margin:0 auto;padding:26px 20px 64px;display:grid;gap:34px}
+.starts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.starts .btn{font-size:20px;padding:14px 26px}
+.mine li a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;background:#fff;color:inherit;text-decoration:none;padding:13px 16px;border-radius:12px;margin-bottom:8px}.mine li a:hover{background:#fff6e0}.mine b{font-weight:700}
+.how li{margin-bottom:12px;font-size:18px}.how b{font-weight:750}
+.note-bar{flex-basis:100%;text-align:center;font-size:18px;font-weight:600}
+.card{background:#fff;border-radius:14px;padding:18px 18px 20px}
+.solo{max-width:460px;margin:9vh auto 0;width:calc(100% - 32px)}.solo .btn{margin-top:0}.solo p+.btn{margin-top:14px}
+#join label{display:block;font-weight:700;margin:16px 0 6px}.row{display:flex;gap:10px}
+input{flex:1;height:54px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);font-size:19px;font-weight:600;padding:0 14px;width:100%}input::placeholder{color:#5d7178;font-weight:500}
+/* play */
+.play{display:grid;grid-template-columns:minmax(0,1fr)}
+.ask .in{position:relative;max-width:640px;margin:0 auto;padding:16px 18px 24px}
+.ask h1{font-size:clamp(31px,6.6vw,50px)}.when{font-weight:600;margin-bottom:5px}.what{margin-top:8px;font-size:17px;font-weight:500}
+#f{display:flex;gap:10px;margin-top:18px}#f .btn{flex:none}#act{min-height:0}
+#say{min-height:30px;margin-top:8px;font-weight:650;line-height:1.35}#say:empty{min-height:0}#say .btn{color:var(--ink);margin-left:6px}.done{margin-top:16px;font-weight:650;font-size:18px}
+.ask>.pool{border-bottom:10px solid #fff}
+.deck{max-width:640px;margin:0 auto;padding:16px 18px 24px}
+.tally{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px}#gone{font-size:18px;font-weight:600}#gone b{font-family:var(--d);font-size:24px;font-weight:850}
+#goes{display:flex;gap:6px}#goes li{width:30px;height:30px;border-radius:7px;border:2px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:16px}#goes .yes{background:var(--ink);color:#fff}#goes .no{background:#fff;color:var(--red);border-color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:14px}.grid svg{width:100%;height:auto;display:block}
+.res{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center;background:#fff;border-radius:14px;padding:12px 16px 12px 12px;margin-top:14px;animation:in .3s ease-out both}@keyframes in{from{transform:translateY(12px);opacity:0}}
+.res svg{width:84px;height:auto;display:block}.res h2{font-size:clamp(23px,5vw,30px);margin-bottom:4px;overflow-wrap:anywhere}.res.no h2{color:var(--red)}.res p{font-size:17px;line-height:1.4}
+aside{display:grid;gap:14px;max-width:640px;margin:0 auto;padding:0 18px 48px;width:100%;align-content:start}
+.ans li,.tab li,.wk li,.wall li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.ans li:first-child,.tab li:first-child,.wk li:first-child,.wall li:first-child{border-top:0}
+.ans b,.tab b,.wk b,.wall b{flex:1;font-weight:700;overflow-wrap:anywhere}.ans span,.tab span,.wall span{font-size:15px}.ans .x b{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--red)}
+i{font-style:normal;font-family:var(--d);font-weight:800;font-size:20px;min-width:1.6em;text-align:right}.wk li{padding:5px 0}.wk i{font-size:17px}
+.sw{width:26px;height:26px;border-radius:6px;flex:none;border:1px solid #b9c8cb}.me b::after{content:""}.tab .me,.wall .me{background:#fff3d1;margin:0 -8px;padding-left:8px;padding-right:8px;border-radius:8px}
+.deck-list{margin-top:22px;background:#fff;border-radius:14px;padding:18px}.wall{columns:2;column-gap:26px}.wall li{break-inside:avoid;padding:6px 0;border-top:0}.wall .sw{width:20px;height:20px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;text-decoration:underline;text-underline-offset:4px}aside .wall{columns:1}
+output:empty{display:none}
+@media(min-width:760px){.cover h1{font-stretch:150%}}
+@media(max-width:480px){.wall{columns:1}#f .btn{padding:11px 16px}}
+@media(min-width:980px){.play{grid-template-columns:minmax(0,1fr) 380px;max-width:1140px;margin:0 auto;gap:0 28px;padding:0 20px}.ask>.pool{border-radius:0 0 18px 18px;border:10px solid #fff;border-top:0}.ask .in{max-width:none;padding:26px 30px 30px}.deck{max-width:none;padding:18px 4px 48px}aside{padding:20px 0 48px}}
+@media(hover:none){.btn:hover{background:var(--sun)}.btn.alt:hover{background:#fff}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="main"></main>
+<noscript>Taken needs JavaScript to run.</noscript>
+<script src="config.js"></script>
+<script src="questions.js"></script>
+<script src="db.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

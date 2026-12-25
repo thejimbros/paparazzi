@@ -41,3 +41,14 @@ A third game, in `goose-chase/`: https://thejimbros.github.io/paparazzi/goose-ch
 
 A goose chases you while you answer two-choice questions. One counted run a day, the same questions for everyone.
 A dare link holds the sender's run in the address, so a friend can race their ghost. There is no server.
+
+## Taken
+
+In `taken/`: https://thejimbros.github.io/paparazzi/taken/
+
+One question a day, played in a group. Everyone gets five guesses. The first person to say an answer owns it for the day, and anyone who tries it later loses that guess.
+A name is worth 10 points, plus 1 for every four names already gone. The owner gets 10 more each time someone else tries it.
+
+- `game.js` is the game, `index.html` the page and styles, `questions.js` every question and answer.
+- `db.js` talks to a Firestore database over HTTP. `config.js` holds the project ID. Until it's filled in, only practice against the computer is open.
+- `firestore.rules` is what stops cheating: one owner per answer, five guesses each, nothing edited or deleted. Paste it into the project's Rules tab after any change.
