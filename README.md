@@ -57,7 +57,7 @@ A name is worth 10 points, plus 1 for every four names already gone. The owner g
 
 In `literally/`: https://thejimbros.github.io/paparazzi/literally/
 
-One picture with 12 famous names in it, each drawn as what the words say. Type the names to find them. Harder ones are worth more, and a full picture is 100 points. A hint halves that one's points.
+One picture with 12 everyday things in it (animals, foods or sayings), each drawn as what the words say. Type them to find them. Harder ones are worth more, and a full picture is 100 points. A hint halves that one's points.
 
 - `pictures.js` holds every drawing, answer, hint and points value. `game.js` is the game, `index.html` the page and styles.
-- Links can open one picture (`#films`) or one thing in it (`#films-8`).
+- Links can open one picture (`#food`) or one thing in it (`#food-8`).

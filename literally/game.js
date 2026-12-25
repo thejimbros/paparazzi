@@ -1,4 +1,4 @@
-/* Literally: one picture, twelve famous names, each drawn as what the words say. */
+/* Literally: one picture, twelve everyday things, each drawn as what the words say. */
 (() => {
 const $ = s => document.querySelector(s), HOME = 'https://thejimbros.github.io/paparazzi/literally/', KEY = 'literally-v1';
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -11,7 +11,10 @@ for (const q of PICTURES) { const s = q.things.slice().sort((a, b) => a.at[1] - 
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9 ]+/g, '').trim().replace(/^the\s+/, '').replace(/\s+/g, '');
 const dist = (a, b) => { let p = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { const r = [i]; for (let j = 1; j <= b.length; j++) r[j] = Math.min(p[j] + 1, r[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); p = r } return p[b.length] };
 const exact = g => q.things.findIndex(t => t.a.some(a => norm(a) === g));
+// for sayings: “a cat has got your tongue” is still the cat one
+const loose = s => norm(s.toLowerCase().replace(/[’']/g, '').replace(/\b(the|a|an|your|my|his|her|their|you|its|it|is|of|in|on|to|when|has|have|got|get|getting|been|theres|there)\b/g, ' ').replace(/s\b/g, ''));
 const close = g => { let best = -1, bd = 9; q.things.forEach((t, i) => t.a.forEach(a => { const n = norm(a), d = dist(g, n), ok = n.length > 9 ? 2 : n.length > 4 ? 1 : 0; if (d <= ok && d < bd) { bd = d; best = i } })); return best };
+const rough = s => { const k = loose(s); let best = -1, bd = 9; if (k.length > 4) q.things.forEach((t, i) => t.a.forEach(a => { const n = loose(a), d = dist(k, n); if (d <= (n.length > 8 ? 2 : n.length > 4 ? 1 : 0) && d < bd) { bd = d; best = i } })); return best };
 
 /* ---------- one picture ---------- */
 let q, st, on = -1;
@@ -45,7 +48,7 @@ function got(i) {
 }
 function guess(g, sure) {
   const n = norm(g); if (!n) return; let i = exact(n); if (!sure && i >= 0) { const full = norm(q.things[i].a[0]); if (full !== n && full.startsWith(n)) return } // “Big Bang”: they’re still typing
-  if (i < 0 && sure) i = close(n);
+  if (i < 0 && sure) { i = close(n); if (i < 0) i = rough(g) }
   if (i >= 0 && !st.got.includes(i)) return got(i); if (!sure) return;
   say(i >= 0 ? `You already have ${q.things[i].a[0]}.` : `${g.trim()} isn’t in this picture.`); $('#in').select(); const f = $('#form'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
 }
@@ -73,7 +76,7 @@ function open() {
   const [id, n] = location.hash.slice(1).split('-'); q = PICTURES.find(p => p.id === id) || PICTURES.find(p => { const s = save[p.id]; return !s || !s.quit && s.got.length < p.things.length }) || PICTURES[0];
   st = save[q.id] = save[q.id] || { got: [], hints: [], quit: false }; on = -1; document.documentElement.style.setProperty('--page', q.page);
   $('#intro').textContent = `There are ${q.things.length} ${q.kind} in this picture, all drawn literally. ${q.eg} Harder ones are worth more.`;
-  $('#in').placeholder = `Name a ${q.one}`; $('#in').setAttribute('aria-label', `Name a ${q.one}`); $('#in').value = ''; say(''); $('#pick').hidden = true; $('#bar').hidden = false; draw(); score();
+  $('#in').placeholder = `Name ${/^[aeiou]/.test(q.one) ? 'an' : 'a'} ${q.one}`; $('#in').setAttribute('aria-label', `Name ${/^[aeiou]/.test(q.one) ? 'an' : 'a'} ${q.one}`); $('#in').value = ''; say(''); $('#pick').hidden = true; $('#bar').hidden = false; draw(); score();
   if (over()) return finish();
   $('#after').innerHTML = '<div class="under"><button class="btn" id="quit">Give up and see the answers</button></div>'; let sure = false;
   $('#quit').onclick = e => { if (!sure) { sure = true; e.target.textContent = 'Tap again to give up'; setTimeout(() => { sure = false; if ($('#quit')) $('#quit').textContent = 'Give up and see the answers' }, 3500); return } st.quit = true; keep(); finish(); $('#after').scrollIntoView({ block: innerWidth < 900 ? 'start' : 'nearest' }) };
