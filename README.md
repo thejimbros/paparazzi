@@ -33,3 +33,10 @@ A second game, in `100-ducks/`: https://thejimbros.github.io/paparazzi/100-ducks
 
 A daily game show about what you know. Five of six quick games each day, 20 ducks per game, score out of 100.
 `questions.js` holds every question, `game.js` the rules, `index.html` the page. Everyone gets the same show on the same date.
+
+## Wild Goose Chase
+
+A third game, in `goose-chase/`: https://thejimbros.github.io/paparazzi/goose-chase/
+
+A goose chases you while you answer two-choice questions. One counted run a day, the same questions for everyone.
+A dare link holds the sender's run in the address, so a friend can race their ghost. There is no server.

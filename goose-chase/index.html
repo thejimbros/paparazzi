@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wild Goose Chase</title>
+<meta name="description" content="A goose is after you. Right answers make you run. One chase a day.">
+<meta property="og:title" content="Wild Goose Chase">
+<meta property="og:description" content="A goose is after you. Right answers make you run. How far can you get?">
+<meta property="og:image" content="https://thejimbros.github.io/paparazzi/goose-chase/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffd24d">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#12303a;--red:#cf3a24;--sky:#ffd24d;--good:#9fe08d;color-scheme:light}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:#2f8650;color:var(--ink);font:500 17px/1.4 Figtree,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+h1,.fat{font-family:"Bagel Fat One",Figtree,sans-serif;font-weight:400;line-height:.95;margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}:focus-visible{outline:4px solid #fff;outline-offset:2px}
+#g{position:fixed;inset:0;display:flex;flex-direction:column}
+#c{width:100%;flex:1;min-height:0;display:block}
+#hud{position:absolute;left:0;right:0;top:0;padding:calc(10px + env(safe-area-inset-top)) 16px;display:flex;justify-content:space-between;align-items:start;pointer-events:none}
+#hud .m{font-size:clamp(40px,12vw,68px)}#hud .r{text-align:right;font-weight:800}#hud .r span{display:block}
+#ask{padding:14px 14px calc(16px + env(safe-area-inset-bottom));background:#2f8650}
+#ask h2{margin:0 0 10px;text-align:center;color:#fff;font:400 clamp(26px,7.4vw,38px)/1 "Bagel Fat One",Figtree,sans-serif}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.a{border:0;border-radius:20px;background:#fff;min-height:clamp(120px,21vh,180px);padding:10px;font-weight:800;font-size:clamp(20px,5.6vw,30px);line-height:1.1;box-shadow:0 6px 0 rgba(18,48,58,.45);overflow-wrap:anywhere}
+.a:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(18,48,58,.45)}.a.y{background:var(--good)}.a.n{background:#f6a797}
+#last{color:#fff;text-align:center;min-height:1.4em;margin:10px 0 0;font-weight:700}
+.over{position:fixed;inset:0;overflow:auto;display:grid;justify-items:center;align-content:center;text-align:center;padding:20px 16px;user-select:text;-webkit-user-select:text}
+.over>*{max-width:560px}
+#home h1{font-size:clamp(62px,18.500vw,128px)}#home p{font-size:clamp(19px,5vw,23px);font-weight:700;margin:14px 0 20px;max-width:21em;text-wrap:balance}
+#home{align-content:start;padding-top:max(26px,6vh)}
+.go{border:0;border-radius:18px;background:var(--red);color:#fff;font-weight:800;font-size:21px;min-height:60px;padding:12px 32px;box-shadow:0 6px 0 #8c2412}.go:active{transform:translateY(4px);box-shadow:0 2px 0 #8c2412}
+.pl{border:2px solid var(--ink);background:#fff;border-radius:14px;min-height:48px;padding:8px 18px;font-weight:700}
+@media(hover:hover){.go:hover{background:#b52f1a}.pl:hover{background:#fff3cb}.a:hover{background:#fffbea}.a.y:hover{background:var(--good)}.a.n:hover{background:#f6a797}}
+.dare{background:#fff;border-radius:16px;padding:10px 18px;font-weight:700;margin:0 0 16px}
+.st{display:flex;gap:26px;justify-content:center;margin-top:18px;font-weight:700}.st b{display:block;font:400 26px/1 "Bagel Fat One",Figtree,sans-serif}
+#end .card{background:#fff;border-radius:24px;padding:24px 18px;width:min(560px,100%)}#end .d{font-size:clamp(76px,23vw,128px);color:var(--red)}
+#end{background:rgba(18,48,58,.5);align-content:start}
+.miss{list-style:none;margin:14px 0 0;padding:0;text-align:left;display:grid;gap:6px;font-size:16px}.miss li{background:#f2f5f3;border-radius:10px;padding:7px 12px}
+.bt{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}
+.nm{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:16px;font-weight:700}.nm input{width:9.5em;min-height:46px;border:2px solid var(--ink);border-radius:12px;padding:6px 12px;background:#fff}
+[hidden]{display:none!important}
+@media(min-width:760px){#home h1{max-width:none;font-size:min(11vw,20vh,128px)}#home{padding-top:max(20px,5vh)}#home p{max-width:none}}
+@media(min-width:760px) and (min-height:600px){#ask{padding:18px max(40px,calc(50vw - 520px)) 26px}.two{gap:20px}}
+@media(max-height:520px){.a{min-height:76px}#ask{padding:8px 12px}#last{display:none}}
+</style>
+</head>
+<body>
+<div id="g"><canvas id="c" aria-hidden="true"></canvas>
+<div id="hud" hidden><div class="fat m" id="m">0 m</div><div class="r"><span id="k"></span><span id="gh"></span></div></div>
+<div id="ask" hidden><h2 id="q" aria-live="off"></h2><div class="two"><button class="a" id="a0"></button><button class="a" id="a1"></button></div><p id="last"></p></div></div>
+<div class="over" id="home"></div><div class="over" id="end" hidden></div>
+<script src="facts.js"></script><script src="chase.js"></script>
+</body>
+</html>
