@@ -68,5 +68,5 @@ In `goldilocks/`: https://thejimbros.github.io/paparazzi/goldilocks/
 
 Five questions a day, played alone. 100 imaginary people were asked the same question, and you want the answer exactly 50 of them gave. The answer closest to 50 always scores 100, and every person further away than that costs 2, so any day can reach 500.
 
-- `questions.js` holds 125 questions, five a day in order, so they repeat after 25 days. Each question is one line, then one line of answers separated by `;`. Other spellings go after `=`, and the number after `~` is how many of the 100 say it. The numbers are estimates, not a survey.
+- `questions.js` holds 125 questions, five a day in order, so they repeat after 25 days. Each question is one line, then one line of answers separated by `;`. Other spellings go after `=`, and the number after `~` is how many of the 100 say it. The numbers are estimates, not a survey. How many answers each person gives in total was checked against the averages in Castro, Curley and Hertzog (2021), https://doi.org/10.3758/s13428-020-01454-9, for the questions that overlap.
 - `game.js` is the game, `index.html` the page and styles.
