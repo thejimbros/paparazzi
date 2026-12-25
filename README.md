@@ -52,3 +52,12 @@ A name is worth 10 points, plus 1 for every four names already gone. The owner g
 - `game.js` is the game, `index.html` the page and styles, `questions.js` every question and answer.
 - `db.js` talks to a Firestore database over HTTP. `config.js` holds the project ID. Until it's filled in, only practice against the computer is open.
 - `firestore.rules` is what stops cheating: one owner per answer, five guesses each, nothing edited or deleted. Paste it into the project's Rules tab after any change.
+
+## Literally
+
+In `literally/`: https://thejimbros.github.io/paparazzi/literally/
+
+One picture with 12 famous names in it, each drawn as what the words say. Type the names to find them. Harder ones are worth more, and a full picture is 100 points. A hint halves that one's points.
+
+- `pictures.js` holds every drawing, answer, hint and points value. `game.js` is the game, `index.html` the page and styles.
+- Links can open one picture (`#films`) or one thing in it (`#films-8`).
