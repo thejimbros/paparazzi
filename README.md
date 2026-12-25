@@ -26,3 +26,10 @@ A perfect day is 700. Everyone gets the same seven prompts, and a new set arrive
 Each block in `answers.js` is one prompt. The first line is `@group|prompt|note`. The next five lines are the answers from Common to VIP, separated by `;`. Add other spellings after `=`, like `Dwayne Johnson=The Rock`.
 
 Each day uses one prompt from each group, A to G. Adding or removing a prompt changes the order of upcoming days.
+
+## 100 Ducks
+
+A second game, in `100-ducks/`: https://thejimbros.github.io/paparazzi/100-ducks/
+
+A daily game show about what you know. Five of six quick games each day, 20 ducks per game, score out of 100.
+`questions.js` holds every question, `game.js` the rules, `index.html` the page. Everyone gets the same show on the same date.

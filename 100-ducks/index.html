@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>100 Ducks</title>
+<meta name="description" content="The daily game show about what you know. Five quick games, 100 ducks. How many can you get home?">
+<meta property="og:title" content="100 Ducks">
+<meta property="og:description" content="Five quick games about what you know. How many ducks can you get home?">
+<meta property="og:image" content="https://thejimbros.github.io/paparazzi/100-ducks/cover.png">
+<meta property="og:url" content="https://thejimbros.github.io/paparazzi/100-ducks/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#a9e2f3">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#a9e2f3;--water:#17849a;--deep:#0c4654;--grass:#69bd63;--ink:#0e323b;--soft:#46656d;--duck:#ffd21f;--beak:#f47b20;--red:#cf3a24;--good:#1d7a3c;--panel:#fff;--line:#cfe3e8;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;color:var(--ink);font:500 17px/1.45 Figtree,system-ui,sans-serif;background:linear-gradient(var(--sky) 0 44%,#d9f3ee 62%,var(--grass) 62% 72%,var(--water) 72%) fixed;-webkit-tap-highlight-color:transparent}
+h1,h2,.fat{font-family:"Bagel Fat One",Figtree,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.app{max-width:760px;margin:0 auto;padding:12px 14px calc(20px + env(safe-area-inset-bottom));min-height:100dvh;display:flex;flex-direction:column}
+.go{border:0;border-radius:16px;background:var(--red);color:#fff;font-weight:800;font-size:19px;min-height:56px;padding:12px 28px;box-shadow:0 5px 0 #8f2413}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #8f2413}
+.go:disabled{background:#8ba3a9;box-shadow:0 5px 0 #667d83;cursor:not-allowed}
+.plain{border:2px solid var(--ink);border-radius:14px;background:#fff;font-weight:700;min-height:48px;padding:8px 18px}
+@media(hover:hover){.go:not(:disabled):hover{background:#b83019}.plain:hover{background:#e6f5f8}.opt:not(:disabled):hover{background:#fff6cc}}
+.duck{display:block;overflow:visible}
+.top{display:flex;align-items:center;gap:12px;min-height:44px}
+.top b{font-weight:800}.top .sp{flex:1}
+.ico{border:0;background:none;min-width:44px;min-height:44px;padding:8px;display:grid;place-items:center;border-radius:12px}
+.pips{display:flex;gap:6px}.pips i{width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--ink)}.pips i.on{background:var(--duck)}.pips i.now{background:var(--red)}
+
+/* home */
+.home{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center}
+.home h1{font-size:clamp(64px,19vw,132px);color:var(--ink);margin-top:clamp(4px,3vh,34px);line-height:.92}
+.home h1 span{color:var(--red)}
+.home .say{font-size:clamp(18px,4.8vw,22px);max-width:26em;margin:12px 0 18px;font-weight:700;text-wrap:balance}
+.home .pond{position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);flex:1;min-height:270px;overflow:hidden;margin-top:18px;align-self:center}
+.pond .land{position:absolute;inset:0;width:100%;height:100%}
+.pond .host{position:absolute;left:50%;top:0;width:170px;margin-left:-85px;height:170px}
+.pond .rip{position:absolute;left:50%;top:150px;width:210px;height:40px;margin-left:-112px;border-radius:50%;background:var(--water)}
+.pond .d{position:absolute;animation:bob 2.6s ease-in-out infinite}
+.stats{display:flex;gap:26px;justify-content:center;margin:16px 0 0;font-size:15px}.stats b{display:block;font:400 26px/1 "Bagel Fat One",Figtree,sans-serif}
+.under{background:var(--deep);color:#fff;width:100vw;margin:0 calc(50% - 50vw) calc(-20px - env(safe-area-inset-bottom));padding:22px 16px 30px;align-self:center}
+.under ul{list-style:none;margin:10px auto 0;padding:0;max-width:640px;display:grid;gap:8px;text-align:left}.under li b{color:var(--duck)}
+.under h2{font-size:24px}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-2deg)}}
+
+/* game */
+.panel{background:var(--panel);border-radius:22px;padding:18px;margin-top:10px;box-shadow:0 6px 0 rgba(12,70,84,.28)}
+.intro{display:grid;justify-items:center;text-align:center;gap:14px;padding:22px 18px 26px}
+.intro .host{width:150px;height:150px;border-radius:50%;background:var(--sky);padding:12px 6px 0 14px}.intro h2{font-size:clamp(38px,10vw,56px)}.intro p{font-size:19px;max-width:25em;text-wrap:balance}
+.flock{position:relative;height:118px;border-radius:22px;overflow:hidden;background:var(--water);margin-top:8px;box-shadow:0 0 0 3px var(--ink)}
+.flock svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.flock .d{position:absolute;width:30px;height:27px;transition:left .65s cubic-bezier(.3,.6,.4,1),bottom .65s cubic-bezier(.3,1.6,.5,1)}
+.flock .d.lost{animation:bob 1.8s ease-in-out infinite}
+.flock .n{position:absolute;top:8px;font-weight:800;font-size:15px;background:#fff;border-radius:10px;padding:2px 9px}.flock .n.l{left:10px}.flock .n.r{right:10px}
+.q{font-size:clamp(21px,5.6vw,27px);line-height:1.15;font-weight:800;text-wrap:balance}
+.hint{color:var(--soft);font-size:16px;margin-top:4px}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;background:var(--red);border-radius:5px;width:100%}
+.foot{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:16px;flex-wrap:wrap}.foot .go{margin-left:auto}
+.msg{font-weight:700;min-height:1.5em;flex:1 1 200px}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.door{perspective:500px;min-width:0}
+.lid{border-radius:14px;background:#e9b872;border:3px solid var(--ink);padding:10px 8px 8px;transform-origin:50% 0;min-height:142px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;transition:background .3s}
+.lid strong{display:block;text-align:center;line-height:1.15;min-height:2.3em;display:grid;place-items:center}
+.lid .on{display:flex;justify-content:center;height:28px}.lid .on .duck{margin:0 -4px}
+.lid .c{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:5px}.lid .c button{border:2px solid var(--ink);background:#fff;border-radius:10px;min-width:0;min-height:44px;font-weight:800;font-size:16px;padding:0}
+.lid .c button:disabled{opacity:.4;cursor:default}
+.door{background:var(--deep);border-radius:16px}
+.door.open .lid{animation:drop .55s cubic-bezier(.5,0,.8,.5) forwards}.door.open .on .duck{animation:fall .7s ease-in forwards}
+.door.win .lid{background:#9fe08d}
+.door.win .c,.door.open .c{visibility:hidden}
+@keyframes drop{to{transform:rotateX(-78deg);opacity:.55}}
+@keyframes fall{to{transform:translateY(120px) rotate(120deg);opacity:0}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.opt{border:3px solid var(--ink);border-radius:18px;background:#eef4f5;min-height:118px;padding:12px;font-weight:800;font-size:clamp(18px,4.7vw,23px);line-height:1.15;overflow-wrap:anywhere;hyphens:auto}
+.opt small{display:block;font-size:15px;font-weight:700;margin-top:6px}
+.opt.yes{background:#9fe08d}.opt.no{background:#f6b5a8}.opt:disabled{cursor:default;color:var(--ink)}
+.steps{display:flex;gap:5px;margin:0 0 12px}.steps i{flex:1;height:8px;border-radius:4px;background:var(--line)}.steps i.y{background:var(--good)}.steps i.n{background:var(--red)}
+.tide{margin:18px 0 6px}
+.beach{position:relative;height:96px;border-radius:16px;background:#f3dc9f;overflow:hidden}
+.beach .sea{position:absolute;top:0;bottom:0;background:var(--water);width:0;transition:left .9s,width .9s}
+.beach .me{position:absolute;bottom:14px;width:46px;margin-left:-23px;z-index:2}
+.beach .flag{position:absolute;top:8px;bottom:10px;width:4px;margin-left:-2px;background:var(--ink);z-index:3}.beach .flag:before{content:"";position:absolute;left:4px;top:0;border:11px solid transparent;border-left:22px solid var(--red);border-right:0}
+.beach .flag.left:before{left:auto;right:4px;border-left:0;border-right:22px solid var(--red)}
+.big{font:400 clamp(38px,11vw,56px)/1 "Bagel Fat One",Figtree,sans-serif;text-align:center;font-variant-numeric:tabular-nums}.big small{font:700 18px Figtree,sans-serif}
+input[type=range]{width:100%;height:48px;margin:6px 0 0;accent-color:var(--red);cursor:pointer}
+.nudge{display:flex;justify-content:space-between;align-items:center}.nudge button{min-width:56px}
+.list{display:grid;gap:9px;margin-top:14px}
+.list .opt{min-height:54px;padding:8px 14px;text-align:left;display:flex;align-items:center;gap:12px;font-size:18px;border-radius:14px}
+.list .opt i{font:400 20px/1 "Bagel Fat One",Figtree,sans-serif;width:34px;height:34px;flex:none;border-radius:50%;background:#fff;border:2px solid var(--ink);display:grid;place-items:center}
+.list .opt small{margin:0 0 0 auto;text-align:right;white-space:nowrap}.list .opt.on{background:#ffe680}
+.list .opt.yes{background:#9fe08d}.list .opt.no{background:#f6b5a8}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.grid .opt{min-height:80px;padding:6px 4px;font-size:clamp(12.5px,3.4vw,17px);border-radius:14px;border-width:2px;display:grid;place-items:center;align-content:center;gap:2px;overflow-wrap:anywhere;hyphens:auto;min-width:0}
+.grid .opt.d1{background:#ffe680}.grid .opt.g1{background:#f6b5a8}.grid .opt.late{opacity:.62}
+.say1{display:flex;gap:10px;margin-top:12px}.say1 input{flex:1;min-width:0;min-height:54px;border:3px solid var(--ink);border-radius:14px;padding:8px 14px;font-size:19px;font-weight:700;background:#fff}
+.said{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;min-height:38px;padding:0;list-style:none}.said li{background:#ffe680;border-radius:10px;padding:4px 10px;font-weight:700}.said li.miss{background:#e4eef0;font-weight:500}
+.clock{font:400 30px/1 "Bagel Fat One",Figtree,sans-serif;font-variant-numeric:tabular-nums}
+.res{text-align:center;padding:6px 0 2px}.res .fat{font-size:clamp(34px,9.5vw,50px)}.res p{margin-top:6px}
+
+/* the end */
+.end{text-align:center}.end .num{font-size:clamp(110px,34vw,190px);line-height:.86;color:var(--red)}
+.end .ln{font-size:clamp(22px,6vw,30px);margin-top:6px}
+.rows{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px;text-align:left}.rows li{display:grid;grid-template-columns:9.2em 1fr 3.2em;gap:10px;align-items:center;font-weight:700}.rows span{height:16px;border-radius:8px;background:var(--line);overflow:hidden}.rows span i{display:block;height:100%;background:var(--duck);border-right:3px solid var(--ink)}.rows em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.mypond{position:relative;height:210px;border-radius:22px;overflow:hidden;background:var(--water);margin-top:12px}.mypond .d{position:absolute;animation:bob 2.6s ease-in-out infinite}
+.mypond .cap{position:absolute;left:12px;top:10px;background:#fff;border-radius:12px;padding:6px 12px;font-weight:700;z-index:200}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.talk{animation:nod .5s ease-in-out 3}@keyframes nod{50%{transform:rotate(4deg)}}
+@media(max-width:380px){.panel{padding:14px 12px}}
+@media(min-width:700px){.app{padding-top:18px}.home .pond{min-height:330px}.panel{padding:26px}.grid .opt{min-height:92px}.lid{min-height:156px}}
+@media(max-height:760px) and (max-width:600px){.flock{height:92px}.lid{min-height:122px;padding-top:4px}.doors{gap:9px;margin-top:10px}.grid .opt{min-height:68px}.intro .host{width:112px;height:112px}}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}.door.open .lid{opacity:.35}.door.open .on{visibility:hidden}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="duck" viewBox="0 0 42 36"><path d="M3 19C2 29 10 34 20 34c10 0 16-6 15-14-1-5-6-6-10-3-5 3-13 2-18-4-3 1-4 3-4 6Z" fill="#ffd21f" stroke="#0e323b" stroke-width="2" stroke-linejoin="round"/><path d="M34 9l7 3.4L34 16Z" fill="#f47b20" stroke="#0e323b" stroke-width="2" stroke-linejoin="round"/><circle cx="27" cy="11.500" r="8.600" fill="#ffd21f" stroke="#0e323b" stroke-width="2"/><path d="M20.500 18.500c4 2.500 9 2.500 12.500.5" stroke="#ffd21f" stroke-width="4"/><circle cx="29.500" cy="10" r="1.800" fill="#0e323b"/><path d="M9 21c3 7 12 7 15 0-5 2-10 2-15 0Z" fill="#f0b400" stroke="#0e323b" stroke-width="1.600" stroke-linejoin="round"/></symbol>
+<symbol id="host" viewBox="0 0 190 180"><path d="M18 182c0-38 26-60 58-62 10-24-6-44 0-72 5-22 26-32 44-26s26 26 17 41c-7 12-20 15-23 30-3 13 8 18 20 28 14 12 20 34 20 61Z" fill="#fff" stroke="#0e323b" stroke-width="5" stroke-linejoin="round"/><path d="M133 38c16-1 32 6 42 16-12 9-29 12-43 8Z" fill="#f47b20" stroke="#0e323b" stroke-width="5" stroke-linejoin="round"/><path d="M137 53c12 2 24 3 36 1" stroke="#0e323b" stroke-width="3" fill="none"/><circle cx="117" cy="43" r="5.500" fill="#0e323b"/><path d="M106 31c6-5 13-6 19-3" stroke="#0e323b" stroke-width="4.500" fill="none" stroke-linecap="round"/><path d="M97 117l-28-14v30Zm0 0l28-14v30Z" fill="#cf3a24" stroke="#0e323b" stroke-width="4" stroke-linejoin="round"/><circle cx="97" cy="117" r="7" fill="#ffd21f" stroke="#0e323b" stroke-width="4"/><path d="M165 98l-13 60" stroke="#0e323b" stroke-width="11" stroke-linecap="round"/><circle cx="168" cy="88" r="14" fill="#8ba3a9" stroke="#0e323b" stroke-width="5"/><path d="M48 158c30 14 72 14 104-14 10-2 14 8 8 16-22 26-78 30-108 14Z" fill="#fff" stroke="#0e323b" stroke-width="5" stroke-linejoin="round"/></symbol>
+<symbol id="goose" viewBox="0 0 42 36"><path d="M3 22c0 8 8 12 17 12s14-5 13-12c-1-5-4-5-6-9-1-3 3-4 3-8 0-4-9-5-10 1-1 5 3 8 0 11-4 3-12 2-15-1-1 1-2 3-2 6Z" fill="#fff" stroke="#0e323b" stroke-width="2" stroke-linejoin="round"/><path d="M30 4l8 3-8 3Z" fill="#f47b20" stroke="#0e323b" stroke-width="2" stroke-linejoin="round"/><circle cx="26" cy="6" r="1.500" fill="#0e323b"/></symbol>
+</defs></svg>
+<main class="app" id="app"></main>
+<div class="sr" aria-live="polite" id="live"></div>
+<script src="questions.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
