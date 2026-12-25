@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Paparazzi</title>
-<meta name="description" content="Seven celebrity prompts a day, 25 seconds each. Everyone knows the obvious star. The rarer your name, the bigger your score.">
-<meta property="og:type" content="website"><meta property="og:title" content="Paparazzi, the daily celebrity game"><meta property="og:description" content="Seven celebrity prompts a day, 25 seconds each. Everyone knows the obvious star. The rarer your name, the bigger your score.">
+<meta name="description" content="One celebrity question a day, ten shots, and a rival who takes the obvious names first. The rarer your names, the bigger your score.">
+<meta property="og:type" content="website"><meta property="og:title" content="Paparazzi, the daily celebrity game"><meta property="og:description" content="One celebrity question a day, ten shots, and a rival who takes the obvious names first. The rarer your names, the bigger your score.">
 <meta property="og:url" content="https://thejimbros.github.io/paparazzi/"><meta property="og:image" content="https://thejimbros.github.io/paparazzi/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1a0609"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
@@ -172,34 +172,29 @@ dialog .bot{position:sticky;bottom:0;background:var(--paper);padding:14px 0 22px
 [hidden]{display:none!important}
 @media(hover:none){.btn:hover{background:var(--sun)}.acts .btn:hover,dialog .btn:hover,.snap:hover{background:var(--red)}.line:hover,.acts .line:hover{background:none;color:inherit;border-color:currentColor}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.burst{opacity:1!important}}
+
+.roll{grid-template-columns:repeat(10,minmax(0,1fr))}.roll li.t0{background:#4a1a22;color:#f3d9d4;opacity:.7}
+.lcd{height:auto;min-height:150px}.lcd .txt{position:static;padding:16px 20px 18px}.lcd h2{padding-right:0;font-size:clamp(26px,4.6vw,42px)}.lcd .note{padding-right:0}.shotno{font-weight:800;font-size:16px;margin-bottom:6px}.cam form{margin-top:12px}
+.under .link{flex:none;white-space:nowrap}
+.rival{background:var(--deep);border-radius:12px;padding:10px 14px 14px}
+.rh{display:flex;align-items:center;gap:12px}.rh svg{width:60px;height:60px;flex:none;background:var(--sun);border-radius:8px}.rh h3{font-weight:900;font-stretch:76%;font-size:24px;white-space:nowrap}.rh h3 b{color:var(--sun);display:inline-block;min-width:1.2em}
+.rh.pop svg{animation:jolt .35s}@keyframes jolt{40%{transform:scale(1.18) rotate(-6deg)}}.tick{flex:1;height:8px;border-radius:4px;background:#5c0514;overflow:hidden}.tick i{display:block;height:100%;background:var(--sun);transform-origin:left;transform:scaleX(0)}
+#wall{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;max-height:30vh;overflow:auto}#wall li{background:#a81a33;border-radius:4px;padding:3px 9px;font-size:16px;font-weight:600}#wall li.new{background:var(--paper);color:var(--ink)}#wall li.hit{animation:sh .3s 2;background:var(--sun);color:var(--ink)}
+.lost{font-size:18px;font-weight:600;line-height:1.4}.how{display:grid;gap:14px;font-size:19px;line-height:1.45}.how b{color:var(--sun)}
+.ask{padding:0 28px 12px;font-weight:700;font-size:19px}.ten{border-top:4px solid var(--ink)}.ten li{display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 28px;border-bottom:1px solid #cbbdb2}.ten b{font-weight:800;font-stretch:80%;font-size:21px;line-height:1.15;overflow-wrap:anywhere}.ten i{font-style:normal;font-weight:900;font-stretch:70%;font-size:26px}.ten .chip{justify-self:start}.ten .t0,.still .t0{background:#eee4d8}
+.acts{padding-top:18px}.still{padding:0 28px 20px;display:grid;gap:8px}.still h3{font-weight:900;font-stretch:76%;font-size:24px}
+@media(max-width:560px){.ask,.ten li,.still{padding-left:16px;padding-right:16px}.ten li{grid-template-columns:6.4em minmax(0,1fr) auto;gap:10px}}
 </style>
 </head>
 <body>
-<div id="app">
-<header>
-  <button class="logo" id="go-home" aria-label="Paparazzi, front door">Paparazzi</button>
-  <span class="meta" id="meta"></span>
-  <button class="ico" id="go-help">How to play</button>
-</header>
-<main id="main" style="flex:1;display:flex;flex-direction:column"></main>
-</div>
-<div id="flash"></div>
-<dialog id="help" aria-labelledby="help-h"><div>
-  <h2 id="help-h">How to play</h2>
-  <ol class="steps" id="help-steps"></ol>
-  <div class="tiers" id="help-tiers"></div>
-  <p class="fine">Spelling can be a little off. A last name is enough when only one person on the list has it.</p>
-  <div class="bot"><button class="btn" id="help-x">Got it</button></div>
-</div></dialog>
-<script src="answers.js"></script>
-<script src="art.js"></script>
+<div id="app"><header><button class="logo" id="go-home" aria-label="Paparazzi, front door">Paparazzi</button><span class="meta" id="meta"></span></header>
+<main id="main" style="flex:1;display:flex;flex-direction:column"></main></div><div id="flash"></div>
+<script src="answers.js"></script><script src="art.js"></script>
 <script>
 {
-const $=(s,r=document)=>r.querySelector(s), main=$('#main');
+const $=(s,r=document)=>r.querySelector(s),main=$('#main'),A0=self.PAP_ART,LINK='https://thejimbros.github.io/paparazzi/';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const SECS=25, EPOCH=[2026,11,23], KEY='paparazzi-v1';
-const TIERS=['Missed','Common','Red Carpet','Backstage','Exclusive','VIP'], SQ=['❌','⬜','🟥','🟪','🟨','⭐'];
-
+const EPOCH=[2026,11,25],KEY='paparazzi-ten-v1',TIERS=['Missed','Common','Red Carpet','Backstage','Exclusive','VIP'],SQ=['❌','⬜','🟥','🟪','🟨','⭐'];
 /* ---------- answers ---------- */
 const norm=s=>String(s).toLowerCase().replace(/[øłæđßıœðþ$]/g,c=>({'ø':'o','ł':'l','æ':'ae','đ':'d','ß':'ss','ı':'i','œ':'oe','ð':'d','þ':'th','$':'s'}[c])).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'');
 const words=s=>String(s).split(/[\s\-]+/).map(norm).filter(Boolean);
@@ -244,37 +239,30 @@ function judge(c,guess){
   return{no:1};
 }
 
-/* ---------- the day ---------- */
-const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.codePointAt(0),16777619);return h>>>0};
-const shuf=(a,r)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const GROUPS=['A','B','C','D','E','F','G'];
-const OPEN=[['K-pop','Album of the Year','Pixar','Friends','twin','Australia','Wimbledon'],['Spotify','Best Actress','Christmas','Saturday Night Live cast','famous dad','redhead','track and field'],['Super Bowl','Vegas','Marvel','Game of Thrones','stage name','chef','before 0 AD']];
+
+/* ---------- the day: one question, ten shots ---------- */
+const rng=A0.rng,hash=A0.hash,shuf=(a,r)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const SHOTS=10,SHARE=[.02,.05,.08,.11,.14,.17,.2,.24,.28,.32],WAIT=12000,EVERY=7000,RIVAL='Vic';
 const dayNo=()=>{const d=new Date();return Math.max(1,Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(...EPOCH))/864e5)+1)};
-function setFor(no){
-  const i=no-1,out=GROUPS.map((g,gi)=>{const pool=CATS.filter(c=>c.g===g),n=pool.length,cy=Math.floor(i/n);
-    const front=OPEN.map(o=>pool.find(c=>c.q.includes(o[gi]))),h=n>>1;
-    let p=[...front,...shuf(pool,rng(hash(g+0))).filter(c=>!front.includes(c))];
-    // each later cycle reshuffles within halves, so a prompt never returns within about a week
-    for(let k=1;k<=cy;k++){const R=rng(hash(g+k));p=[...shuf(p.slice(0,h),R),...shuf(p.slice(h),R)]}
-    return p[i%n]});
-  return shuf(out,rng(hash('order'+no))).map(c=>c.q);
-}
-const extraSet=not=>shuf(GROUPS.map(g=>{const p=CATS.filter(c=>c.g===g&&!not.includes(c.q));return p[Math.random()*p.length|0]}),Math.random).map(c=>c.q);
+const size=c=>c.t.reduce((s,t)=>s+t.length,0),GOOD=CATS.filter(c=>size(c)>=110);
+/* friendly openers first, then the rest dealt out so the same kind of question never comes twice running */
+const ORDER=(()=>{const open=['famous dad','Spotify','goes by a stage name','Marvel','child star','boy band','hosted Saturday'].map(k=>GOOD.find(c=>c.q.includes(k))).filter(Boolean),g={};shuf(GOOD.filter(c=>!open.includes(c)),rng(41)).forEach(c=>(g[c.g]=g[c.g]||[]).push(c));
+  const out=[...open];let last=open[open.length-1].g;while(Object.values(g).some(l=>l.length)){const k=Object.keys(g).filter(x=>g[x].length).sort((a,b)=>(a===last)-(b===last)||g[b].length-g[a].length)[0];out.push(g[k].shift());last=k}return out})();
+const catFor=no=>ORDER[(no-1)%ORDER.length];
+/* the rival works down the list from the most famous name */
+const hitList=c=>c.t.flatMap((t,i)=>t.map(r=>({name:r.split('=')[0],tier:i+1}))).filter(e=>!QUIET.has(norm(e.name)));
 
 /* ---------- state ---------- */
-let store={days:{},cur:null,seen:0}; try{store={...store,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+let store={days:{},cur:null};try{store={...store,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch{}};
-let G=null,view='home',tick=0,typed='';
-// G = {no, extra, qs, r:[{q,name,tier,tries}], i, phase:'play'|'shot', end}
-const total=g=>g.r.reduce((s,r)=>s+r.tier*20,0);
-const fresh=(no,extra)=>({no,extra:!!extra,qs:extra?extraSet(setFor(no)):setFor(no),r:[],i:0,phase:'play',end:0,tries:[]});
-const keep=()=>{if(G&&!G.extra){store.cur=G;save()}};
-function stats(){
-  const ds=Object.keys(store.days).map(Number).sort((a,b)=>a-b);let s=0,n=dayNo();if(!store.days[n])n--;while(store.days[n]){s++;n--}
-  const v=ds.map(d=>store.days[d].total);return{streak:s,played:ds.length,best:Math.max(0,...v),avg:v.length?Math.round(v.reduce((a,b)=>a+b)/v.length):0};
-}
-const statHTML=()=>{const s=stats();return s.played?`<div class="stats"><span><b>${s.streak}</b>day streak</span><span><b>${s.played}</b>played</span><span><b>${s.best}</b>best</span><span><b>${s.avg}</b>average</span></div>`:''};
+let G=null,view='home',timer=0,typed='',note='';
+// G={no,extra,q,r:[{name,tier}],took:[names],fresh:n,phase}
+const total=g=>g.r.reduce((s,r)=>s+r.tier*2,0),keep=()=>{if(G&&!G.extra){store.cur=G;save()}};
+function snapUp(n){const c=byQ(G.q),gone=new Set([...G.took,...G.r.map(r=>r.name)]),got=[];for(const e of hitList(c)){if(got.length>=n)break;if(!gone.has(e.name))got.push(e.name)}G.took.push(...got);G.fresh=got.length;return got}
+const goal=(c,n)=>Math.round(Math.min(size(c),260)*SHARE[n]),batch=()=>snapUp(Math.max(G.r.length?2:3,goal(byQ(G.q),G.r.length)-G.took.length));
+const start=(no,extra,q)=>{G={no,extra:!!extra,q:q||catFor(no).q,r:[],took:[],fresh:0,phase:'play'};batch();keep()};
+function stats(){const ds=Object.keys(store.days).map(Number);let s=0,n=dayNo();if(!store.days[n])n--;while(store.days[n]){s++;n--}const v=ds.map(d=>store.days[d].total);return{streak:s,played:ds.length,best:Math.max(0,...v),avg:v.length?Math.round(v.reduce((a,b)=>a+b)/v.length):0}}
+const statHTML=()=>{const s=stats();return s.played?`<div class="stats"><span><b>${s.streak}</b>day streak</span><span><b>${s.best}</b>best</span><span><b>${s.avg}</b>average</span></div>`:''};
 
 /* ---------- drawing ---------- */
 const A=self.PAP_ART,{INK,RED,DEEP,SUN,GOLD,CREAM:WHT,PLUM,star,burst,P,L,C}=A;
@@ -297,7 +285,7 @@ function stage(r,quiet){
   return `<div class="stage ${quiet?'quiet':'lively'}"><div class="bg"><svg viewBox="0 0 400 368" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${BACK[t]()}${pops}${t?'':flee}</svg>${conf}</div>
    ${t?`<div class="clip"><svg class="who" viewBox="${t===5?-10:-28} 0 400 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${A.cast(t,k)}</svg></div><p class="say">${SAY[t][hash(k)%3]}</p>`:''}<p class="plate">${t?esc(r.name):'They got away'}</p></div>`;
 }
-/* ---------- views ---------- */
+
 const meta=()=>{document.body.classList.toggle('at-home',view==='home');$('#meta').innerHTML=G&&G.extra&&view!=='home'?'Extra roll':'No. '+dayNo()+'<span class="d">, '+esc(new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))+'</span>'};
 const seal=(n,c)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="${Array.from({length:n*2},(_,i)=>{const a=Math.PI*i/n,q=i%2?41:50;return(50+Math.cos(a)*q).toFixed(1)+','+(50+Math.sin(a)*q).toFixed(1)}).join(' ')}" fill="${c}"/></svg>`;
 const post=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="92" rx="20" ry="6" fill="#c98f00"/><rect x="-5" y="4" width="10" height="88" fill="${GOLD}"/><rect x="-5" y="4" width="3.500" height="88" fill="#ffe27a"/>${C(0,0,11,GOLD)}${C(-3,-3,3.5,'#fff3a0')}</g>`;
@@ -325,113 +313,66 @@ function cover(no){
    <h1 aria-label="Paparazzi"><span aria-hidden="true">Paparazz<span class="i">ı<svg viewBox="0 0 100 100"><polygon points="${star(50,50,58,15,8)}" fill="${INK}" transform="translate(5 5)"/><polygon points="${star(50,50,58,15,8)}" fill="#fff" stroke="${INK}" stroke-width="3"/></svg></span></span></h1>
    <div class="issue">${seal(16,INK)}<b>No. ${no}</b>${esc(new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'}))}</div></div>`;
 }
-// one car leaves, the next pulls up: on a tap, or by itself every so often
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 function nextCar(){const e=$('.scene');if(!e||e.classList.contains('gone'))return;clearTimeout(cab);
   const swap=()=>{if(view!=='home')return;ride++;const n=$('.scene');if(n){n.outerHTML=cover(dayNo());hail()}};
   if(calm.matches)swap();else{e.classList.add('gone');cab=setTimeout(swap,1250)}}
-function hail(){clearTimeout(cab);const e=$('.scene');if(!e)return;e.onclick=nextCar;if(!calm.matches)cab=setTimeout(()=>{if(view!=='home')return;if(document.hidden||help.open||scrollY>innerHeight*.6)hail();else nextCar()},13000)}
-const LAD=[['Chris Evans',1],['Chris Tucker',2],['Chris Isaak',3],['Chris Ofili',4],['Chris McCandless',5]];
-const stepsHTML=()=>{const at=(h,x,y,w,rot)=>`<g transform="rotate(${rot} ${x+w/2} ${y+w*.6})"><rect x="${x-5}" y="${y-5}" width="${w+10}" height="${w*1.15+30}" fill="${WHT}" stroke="${INK}" stroke-width="2.5"/>${h.replace('<svg ',`<svg x="${x}" y="${y}" width="${w}" height="${w*1.15}" `)}`;
-  const T=(x,y,z,t,c=INK,e='')=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="900" fill="${c}" style="font-stretch:74%" ${e}>${t}</text>`;
-  return [['Read the assignment','You get seven a day and 25 seconds for each. Everyone gets the same seven.',
-   `<rect x="78" y="14" width="84" height="20" rx="8" fill="${INK}"/><rect x="26" y="24" width="188" height="114" rx="16" fill="${INK}"/><rect x="38" y="36" width="138" height="90" rx="5" fill="${WHT}"/><circle cx="195" cy="56" r="10" fill="${RED}"/><path d="M187 84H203M187 94H203M187 104H203" stroke="#6d3a43" stroke-width="4"/>${T(48,66,21,'Name a')}${T(48,88,21,'famous Chris')}${T(48,116,19,'25',RED)}<rect x="74" y="106" width="92" height="7" rx="3" fill="#ded5cb"/><rect x="74" y="106" width="70" height="7" rx="3" fill="${RED}"/>`],
-   ['Type a name that fits','The first name on our list locks in. Wrong guesses only cost you time.',
-   `<polygon points="${star(192,74,72,18,8)}" fill="#fff"/><rect x="14" y="50" width="146" height="50" rx="7" fill="${WHT}" stroke="${INK}" stroke-width="4"/>${T(26,83,23,'Chris Isaak')}<path d="M139 63V88" stroke="${RED}" stroke-width="3"/><circle cx="194" cy="75" r="29" fill="${RED}" stroke="${INK}" stroke-width="4"/>${T(194,81,17,'Snap','#fff','text-anchor="middle"')}`],
-   ['Go rare, score big','Everyone has the obvious star, so that pays 20. A name nobody else thinks of pays 100.',
-   `${at(thumb('d',1),30,26,64,-7)}${T(62,121,19,'20',INK,'text-anchor="middle"')}</g><polygon points="${star(168,72,86,30,10)}" fill="#fff"/>${at(thumb('c',5),128,12,82,5)}${T(169,128,20,'100',RED,'text-anchor="middle"')}</g>`]]
-   .map(([h,p,g])=>`<li><svg class="ill" viewBox="0 0 240 152" aria-hidden="true">${g}</svg><div><h3>${h}</h3><p>${p}</p></div></li>`).join('')};
-function home(){
-  clearInterval(tick);view='home';document.body.classList.add('at-home');
-  const n=dayNo(),done=store.days[n],mid=store.cur&&store.cur.no===n&&!done&&(store.cur.r.length||store.cur.end);
-  main.innerHTML=`<div class="cover">${cover(n)}<div class="deck"><p>Name celebrities. The rarer the name, the better the shot.</p>
-    <div class="cta"><button class="btn" id="start">${done?'See today’s front page':mid?'Back to today’s roll':'Play today’s roll'}</button><button class="line" id="how">How to play</button><button class="line" id="extra">Extra roll</button></div>${statHTML()}</div></div>
-  <div class="home"><section><h2>How to play</h2><ol class="steps">${stepsHTML()}</ol></section>
-  <section class="ladder"><h2>Say the assignment is “a famous Chris”</h2><ol>${LAD.map(([e,t])=>`<li><span class="bar t${t}" style="width:${28+t*14.4}%">${TIERS[t]}&nbsp; ${t*20}</span><span class="eg">${e}</span></li>`).join('')}</ol></section></div>`;
-  $('#start').onclick=()=>{if(done){G=done.g;front()}else if(mid){G=store.cur;resume()}else brief(()=>{G=fresh(n);resume()})};
-  $('#extra').onclick=()=>brief(extra);$('#how').onclick=()=>brief();scrollTo(0,0);meta();hail();
-}
-function extra(){G=fresh(dayNo(),true);round()}
-function resume(){if(G.r.length===7)front();else if(G.phase==='shot')shot(true);else round()}
-const rollHTML=()=>`<ol class="roll" aria-label="Your roll of seven">${G.qs.map((_,i)=>{const r=G.r[i];return`<li class="${r?'t'+r.tier:i===G.i?'now':''}">${r?(r.tier?r.tier*20:'0'):i+1}</li>`}).join('')}</ol>`;
-function round(){
-  clearInterval(tick);view='play';G.phase='play';const c=byQ(G.qs[G.i]);if(!c){finish('',0);return}
-  if(!G.end)G.end=Date.now()+SECS*1000+350;keep();meta();
-  main.innerHTML=`<div class="play">${rollHTML()}<div class="cam"><div class="lcd"><svg class="st" viewBox="0 0 800 210" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${lineup(G.no+c.q)}</svg><div class="txt"><h2 id="q" tabindex="-1">${esc(c.q)}</h2><p class="note">${esc(c.n)}</p></div><div class="cor"></div><div class="sec" id="sec" role="timer" aria-label="Seconds left">25</div></div>
-    <div class="time"><i id="bar"></i></div>
-    <form id="f" autocomplete="off"><label class="sr" for="guess">Your celebrity</label><input id="guess" name="celebrity-guess" placeholder="Who did you spot?" maxlength="60" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"><button class="snap">Snap</button></form></div>
-    <div class="under"><p id="say" aria-live="polite">Shot ${G.i+1} of 7</p><button class="link" id="skip">Skip this one</button></div></div>`;
-  const inp=$('#guess');inp.value=typed;typed='';inp.focus({preventScroll:true});
-  $('#f').onsubmit=e=>{e.preventDefault();attempt(inp.value)};
-  $('#skip').onclick=()=>finish('',0);
-  const cam=$('.cam'),upd=()=>{const l=(G.end-Date.now())/1000;$('#sec').textContent=Math.max(0,Math.min(SECS,Math.ceil(l)));$('#bar').style.transform=`scaleX(${Math.max(0,Math.min(1,l/SECS))})`;cam.classList.toggle('low',l<=6);
-    if(l<=0){clearInterval(tick);if(!attempt(inp.value,true))finish('',0)}};
-  tick=setInterval(upd,100);upd();
-}
-function attempt(v,last){
-  v=v.trim();if(!v)return false;const j=judge(byQ(G.qs[G.i]),v);
-  if(j.hit){finish(j.hit.name,j.hit.tier);return true}
-  if(j.no&&!G.tries.some(t=>norm(t)===norm(v)))G.tries.push(v.slice(0,60));
-  if(last)return false;keep();
-  const s=$('#say'),i=$('#guess');s.textContent=j.say||`“${v}” isn’t on our list. Try someone else.`;
-  s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');if(!j.say)i.value='';i.focus();return false;
-}
-function finish(name,tier){
-  clearInterval(tick);G.r.push({q:G.qs[G.i],name,tier,tries:G.tries.slice(0,4)});G.tries=[];G.end=0;G.phase='shot';keep();
-  if(tier){const f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
-  shot();
-}
-function examples(c,tier,mine){
-  const r=rng(hash(G.no+c.q+mine)),from=tier>=5?[5,5,5]:tier===4?[5,5,5]:tier===3?[5,5,4]:[5,4,3],used=new Set([norm(mine)]);
-  return from.map(t=>{const p=c.t[t-1].slice(0,14).map(e=>e.split('=')[0]).filter(e=>!QUIET.has(norm(e))&&!used.has(norm(e)));const e=p[r()*p.length|0];if(e)used.add(norm(e));return e&&[e,t]}).filter(Boolean);
-}
-function shot(quiet){
-  view='shot';meta();const r=G.r[G.r.length-1],c=byQ(r.q),ex=c?examples(c,r.tier,r.name):[],end=G.r.length===7;
-  main.innerHTML=`<div class="play">${rollHTML()}<div class="dev">${stage(r,quiet)}
-   <div><div class="got"><h2 class="tag ${r.tier?'t'+r.tier:'t5'}">${r.tier?TIERS[r.tier]:'No shot'}</h2><p class="pts big">${r.tier?'+'+r.tier*20:'0'}</p></div><p>${esc(r.q)}</p>
-   <div class="more"><h3>${r.tier===5?'More VIPs on this list':'Rarer names you could have snapped'}</h3><ul>${ex.map(([n,t])=>`<li><span class="chip t${t}">${TIERS[t]}</span>${esc(n)}</li>`).join('')}</ul></div>
-   <div class="next"><button class="btn" id="next">${end?'Print the front page':'Next assignment'}</button></div></div></div></div>`;
-  scrollTo(0,0);$('#next').focus({preventScroll:true});
-  $('#next').onclick=()=>{if(end){done();front()}else{G.i=G.r.length;G.end=0;round()}};
-}
-function done(){if(G.extra)return;store.days[G.no]={total:total(G),g:G};store.cur=null;const ks=Object.keys(store.days).map(Number).sort((a,b)=>b-a);ks.slice(14).forEach(k=>{store.days[k]={total:store.days[k].total}});save()}
-const HEAD=[[700,'Perfect roll'],[560,'Stars fear this lens'],[420,'Front page scoop'],[280,'Eye for a star'],[140,'Blurry but brave'],[0,'Lens cap was on']];
-const LINK=/^https?:$/.test(location.protocol)?location.origin+(location.hostname.endsWith('.github.io')?location.pathname.replace(/index\.html$/,''):location.pathname):'';
-const shareText=()=>`Paparazzi ${G.extra?'extra roll':'No. '+G.no}: ${total(G)}/700\n${G.r.map(r=>SQ[r.tier]).join('')}${LINK?'\n'+LINK:''}`;
-const canShare=()=>!!navigator.share&&matchMedia('(pointer:coarse)').matches;
-function front(){
-  clearInterval(tick);view='front';G.i=7;meta();const T=total(G);
-  main.innerHTML=`<div class="press"><article class="sheet"><div class="mast"><b>Paparazzi</b><span>${G.extra?'Extra roll':'No. '+G.no}<br>Seven shots</span></div>
-   <div class="lead"><h2>${HEAD.find(h=>T>=h[0])[1]}</h2><div class="score"><b id="tot">${T}</b>out of 700</div></div>
-   <div class="acts"><button class="btn" id="copy">${canShare()?'Share my result':'Copy my result'}</button><button class="line" id="extra">Play an extra roll</button><output id="copied"></output></div>
-   <div class="shots">${G.r.map((r,i)=>`<section class="shot" data-i="${i}"></section>`).join('')}</div>
-   <div class="foot">${G.extra?'<p>Extra rolls don’t touch your streak.</p>':statHTML()}<p id="count"></p></div></article></div>`;
-  G.r.forEach((_,i)=>row(i));scrollTo(0,0);
-  $('#extra').onclick=extra;
-  $('#copy').onclick=async()=>{const o=$('#copied');if(canShare())try{await navigator.share({text:shareText()});return}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(shareText());o.textContent='Copied. Paste it in the group chat.'}catch{o.innerHTML='<textarea id="sharetext" rows="3" readonly aria-label="Your result"></textarea>';const t=$('#sharetext');t.value=shareText();t.select()}};
-  const cd=()=>{const e=$('#count');if(!e)return;const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n,h=Math.floor(m/36e5),mi=Math.floor(m/6e4)%60;e.textContent=`Next roll in ${h?h+' h ':''}${mi} min.`};cd();tick=setInterval(cd,2e4);
-}
-function row(i){
-  const r=G.r[i],c=byQ(r.q),el=$(`.shot[data-i="${i}"]`);if(!el)return;const open=$('details',el)?.open;
-  const t=r.tries.find(x=>norm(x)!==norm(r.name));
-  el.innerHTML=`${thumb(G.no+r.q+r.name,r.tier)}<div><p class="q">${esc(r.q)}</p><p class="who">${r.tier?esc(r.name):'No shot'}</p>${r.tier?`<span class="chip t${r.tier}">${TIERS[r.tier]}</span>`:''}</div><div class="p">${r.tier*20}</div>
-   <div class="ex">${t?`<div class="ap"><span>Not on our list: “${esc(t)}”.</span><a class="link" target="_blank" rel="noopener" href="https://github.com/thejimbros/paparazzi/issues/new?title=${encodeURIComponent('Missing answer: '+t)}&body=${encodeURIComponent('Prompt: '+r.q+'\nAnswer: '+t+'\nWhy it fits: ')}">Suggest it</a></div>`:''}
-   ${c?`<details${open?' open':''}><summary>Answers by rarity</summary><dl></dl></details>`:''}</div>`;
-  const d=$('details',el);if(d){const fill=()=>{if(d.open&&!$('dt',d))$('dl',d).innerHTML=[5,4,3,2,1].map(k=>{const a=c.t[k-1].map(e=>e.split('=')[0]).filter(e=>!QUIET.has(norm(e))),s=a.slice(0,16);return`<div><dt><span class="chip t${k}">${TIERS[k]} ${k*20}</span></dt><dd>${esc(s.join(', '))}${a.length>16?` and ${a.length-16} more`:''}</dd></div>`}).join('')};d.ontoggle=fill;fill()}
+function hail(){clearTimeout(cab);const e=$('.scene');if(!e)return;e.onclick=nextCar;if(!calm.matches)cab=setTimeout(()=>{if(view!=='home')return;if(document.hidden||scrollY>innerHeight*.6)hail();else nextCar()},13000)}
 
-}
-/* ---------- start ---------- */
-$('#go-home').onclick=()=>{if(view==='play'&&G&&!G.extra){typed='';keep()}home()};
-const help=$('#help');let go=null;
-$('#help-steps').innerHTML=stepsHTML();$('#help-tiers').innerHTML=TIERS.slice(1).map((t,i)=>`<span class="chip t${i+1}">${t} ${i*20+20}</span>`).join('');
-// first-timers see the rules before any clock starts
-function brief(then){if(then&&store.seen){then();return}go=then||null;$('#help-x').textContent=go?'Start the clock':'Got it';help.showModal();help.scrollTop=0;$('#help-x').focus({preventScroll:true})}
-$('#go-help').onclick=()=>brief();
-$('#help-x').onclick=()=>{const f=go;go=null;store.seen=1;save();help.close();if(f)f()};
-help.onclick=e=>{if(e.target===help)help.close()};
-let seen=dayNo();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dayNo()!==seen){seen=dayNo();if(view==='home')home();else meta()}});
-home();
-self.__pz={judge,CATS,setFor,byQ,index,dayNo};
+
+/* ---------- views ---------- */
+const bare=q=>q.replace(/^Name /,''),listed=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+const roll=()=>`<ol class="roll" aria-label="Your ten shots">${Array.from({length:SHOTS},(_,i)=>{const r=G.r[i];return`<li class="${r?'t'+r.tier:i===G.r.length&&G.phase==='play'?'now':''}">${r?r.tier*2:i+1}</li>`}).join('')}</ol>`;
+const go=()=>{clearInterval(timer);view==='home'?home():G.phase==='play'?play():G.phase==='shot'?shot():end();meta()};
+function home(){
+  const no=dayNo(),c=store.cur,on=c&&c.no===no&&c.phase!=='end',done=store.days[no];
+  main.innerHTML=`<section class="cover">${cover(no)}<div class="deck"><p>One question. Ten shots. ${RIVAL} takes the obvious names first.</p><div class="cta"><button class="btn" id="go">${done?'See today’s front page':on?'Carry on':'Take today’s ten'}</button></div>${statHTML()}</div></section>
+   <section class="home"><div><h2>How it works</h2><ol class="how"><li><b>Everyone gets the same question.</b> Today it’s ${esc(bare(byQ(catFor(no).q).q))}. You need ten different answers.</li><li><b>${RIVAL} is after the same people.</b> He grabs the most famous names before each shot, and keeps going while you think. If he’s got them, you can’t.</li><li><b>Rarer is worth more.</b> The hard part is saving your best names for the end, when the easy ones are gone.</li></ol></div>
+   <div class="ladder"><h2>What a name is worth</h2><ol>${[5,4,3,2,1].map(t=>`<li><span class="bar t${t}" style="width:${28+t*14}%">${TIERS[t]}</span><span class="eg">${t*2} points</span></li>`).join('')}</ol></div></section>`;
+  $('#go').onclick=()=>{view='game';if(done&&!on)G={...store.days[no].g,phase:'end'};else if(on)G=c;else start(no);go();scrollTo(0,0)};
+  hail()}
+const wall=()=>{const t=G.took,n=t.length;return t.slice().reverse().map((x,i)=>`<li class="${i<G.fresh?'new':''}">${esc(x)}</li>`).join('')};
+function play(){
+  const c=byQ(G.q),n=G.r.length;
+  main.innerHTML=`<section class="play">${roll()}<div class="cam"><div class="lcd"><div class="txt"><p class="shotno">Shot ${n+1} of ${SHOTS}</p><h2>${esc(c.q)}</h2><p class="note">${esc(c.n)}</p></div></div>
+    <form id="f"><input id="in" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="60" aria-label="${esc(c.q)}" placeholder="Type a name"><button class="snap">Snap</button></form></div>
+    <div class="under"><p id="say" role="status">${note||(!n&&!Object.keys(store.days).length?`When the bar fills, ${RIVAL} takes another name.`:'')}</p><button class="link" id="skip">Skip this shot</button></div>
+    <section class="rival"><div class="rh"><svg viewBox="-62 -76 186 186" aria-hidden="true">${A.snapper(2,0)}</svg><h3>${RIVAL} has <b id="cnt">${G.took.length}</b></h3><span class="tick"><i id="tk"></i></span></div><ul id="wall">${wall()}</ul></section></section>`;
+  const f=$('#f'),inp=$('#in'),say=(s,bad)=>{const e=$('#say');e.textContent=s;if(bad){f.classList.remove('shake');f.offsetWidth;f.classList.add('shake')}};inp.value=typed;note='';if(!matchMedia('(pointer:coarse)').matches||n)inp.focus({preventScroll:true});
+  inp.oninput=()=>typed=inp.value;
+  f.onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(!v)return;const j=judge(c,v);
+    if(j.say)return say(j.say,1);if(!j.hit)return say(`“${v}” isn’t on our list. Try another.`,1);
+    const name=j.hit.name;if(G.r.some(r=>r.name===name)){inp.select();return say(`You’ve already got ${name}.`,1)}
+    if(G.took.includes(name)){inp.select();const li=[...document.querySelectorAll('#wall li')].find(x=>x.textContent===name);if(li){li.classList.remove('hit');li.offsetWidth;li.classList.add('hit')}return say(`Too late. ${RIVAL} already has ${name}.`,1)}
+    take({name,tier:j.hit.tier})};
+  $('#skip').onclick=()=>take({name:'',tier:0});
+  /* he keeps working: a name after 12 seconds, then another every 7 */
+  let ms=0,done=0,last=performance.now();timer=setInterval(()=>{const t=performance.now();if(!document.hidden)ms+=Math.min(400,t-last);last=t;$('#tk').style.transform=`scaleX(${ms<WAIT?ms/WAIT:(ms-WAIT)%EVERY/EVERY})`;
+    const due=ms<WAIT?0:1+Math.floor((ms-WAIT)/EVERY);if(due>done){done=due;const got=snapUp(1);if(got.length){keep();$('#cnt').textContent=G.took.length;$('#wall').querySelectorAll('.new').forEach(x=>x.classList.remove('new'));$('#wall').insertAdjacentHTML('afterbegin',`<li class="new">${esc(got[0])}</li>`);const h=$('.rh');h.classList.remove('pop');h.offsetWidth;h.classList.add('pop')}}},120)}
+function take(r){clearInterval(timer);typed='';G.r.push(r);G.phase='shot';G.last=G.r.length<SHOTS?batch():[];keep();if(r.tier){const f=$('#flash');f.classList.remove('go');f.offsetWidth;f.classList.add('go')}go();scrollTo(0,0)}
+function shot(){
+  const r=G.r[G.r.length-1],n=G.r.length,l=G.last||[];
+  main.innerHTML=`<section class="play">${roll()}<div class="dev">${stage({...r,q:G.q+n},false)}<div><div class="got"><h2 class="tag t${r.tier}">${r.tier?TIERS[r.tier]:'No shot'}</h2><p class="big pts">+${r.tier*2}</p></div>
+    ${l.length?`<div class="more"><h3>Meanwhile, ${RIVAL} got</h3><p class="lost">${esc(listed(l))}</p></div>`:''}<div class="next"><button class="btn" id="nx">${n<SHOTS?`Shot ${n+1}`:'See the front page'}</button></div></div></div></section>`;
+  const b=$('#nx');b.focus({preventScroll:true});b.onclick=()=>{if(n<SHOTS)G.phase='play';else finish();keep();go();scrollTo(0,0)}}
+function finish(){G.phase='end';if(!G.extra){store.days[G.no]={total:total(G),g:{no:G.no,q:G.q,r:G.r,took:G.took}};store.cur=null;save()}}
+const HEAD=[[90,'Picture perfect'],[75,'Vic is furious'],[60,'Front page news'],[45,'A solid night'],[30,'Page four'],[15,'Vic cleaned up'],[0,'Camera shy']];
+function end(){
+  const s=total(G),c=byQ(G.q),used=new Set([...G.took,...G.r.map(r=>r.name)]),left=hitList(c).filter(e=>!used.has(e.name)),pk=t=>shuf(left.filter(e=>e.tier===t),rng(hash('x'+G.no+G.q))).slice(0,5).map(e=>e.name),got=G.r.filter(r=>r.tier);
+  main.innerHTML=`<section class="press"><div class="sheet"><div class="mast"><b>Paparazzi</b><span>${G.extra?'Extra roll':'No. '+G.no}</span></div><div class="lead"><h2>${HEAD.find(h=>s>=h[0])[1]}</h2><p class="score"><b>${s}</b>out of 100</p></div><p class="ask">${esc(c.q)}</p>
+    <ol class="ten">${G.r.map(r=>`<li><span class="chip t${r.tier}">${r.tier?TIERS[r.tier]:'Skipped'}</span><b>${esc(r.name||'No shot')}</b><i>${r.tier*2}</i></li>`).join('')}</ol>
+    <div class="acts"><button class="btn" id="sh">Challenge a friend</button><button class="line" id="cp">Copy result</button><button class="line" id="ex">Extra roll</button><output id="out"></output></div>
+    <div class="still"><h3>Still out there</h3>${[5,4].map(t=>pk(t).length?`<p><span class="chip t${t}">${TIERS[t]}</span> ${esc(listed(pk(t)))}</p>`:'').join('')}</div>
+    <div class="foot">${G.extra?'<p>Extra rolls don’t count towards your streak.</p>':statHTML()+'<p id="cd"></p>'}</div></div></section>`;
+  const txt=`Paparazzi${G.extra?'':' No. '+G.no}\n${s}/100 naming ${bare(c.q)}\n${G.r.map(r=>SQ[r.tier]).join('')}\nBeat me: ${LINK}`,out=$('#out');
+  const copy=async()=>{try{await navigator.clipboard.writeText(txt);out.textContent='Copied. Paste it to a friend.'}catch{out.innerHTML=`<textarea rows="5" readonly aria-label="Your result">${esc(txt)}</textarea>`;$('textarea').select()}};
+  $('#cp').onclick=copy;$('#sh').onclick=async()=>{if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:txt})}catch(e){if(e.name!=='AbortError')copy()}}else copy()};
+  $('#ex').onclick=()=>{const no=dayNo(),soon=new Set(Array.from({length:21},(_,i)=>catFor(no+i).q)),p=GOOD.filter(x=>!soon.has(x.q)&&x.q!==G.q);start(no,true,p[Math.random()*p.length|0].q);go();scrollTo(0,0)};
+  if(!G.extra){const cd=()=>{const e=$('#cd');if(!e)return clearInterval(timer);if(dayNo()!==G.no){view='home';return go()}const d=new Date(),x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d,h=x/36e5|0;e.textContent=`Next question in ${h?h+(h===1?' hour ':' hours '):''}${Math.ceil(x%36e5/6e4)} min`};cd();timer=setInterval(cd,2e4)}}
+$('#go-home').onclick=()=>{typed='';view='home';go();scrollTo(0,0)};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&view==='home')go()});
+go();
+
 }
 </script>
 </body>
